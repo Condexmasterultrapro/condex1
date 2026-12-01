@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Condex Download</title>
+</head>
+<body>
+<h1>Condex Download</h1>
+
+<div id="login">
+  <p>Bitte Passwort eingeben:</p>
+  <p>
+    <input type="password" id="pw" autocomplete="off">
+    <button id="ok">OK</button>
+  </p>
+  <p id="msg"></p>
+</div>
+
+<div id="list" hidden>
+  <p>Versionen:</p>
+  <ul id="versions"></ul>
+</div>
+
+<script>
+const KEY_HASH = "2bc164b383ec4cdbd02f2fd67b65667ea99ce787fe7bd975e3dfef05c875f393";
+const VERSIONS = [
+  {v:"1.7.3",  file:"Condex-1.7.3.zip",  note:"Aktuellste Version", latest:true},
+  {v:"1.7.2",  file:"Condex-1.7.2.zip",  note:""},
+  {v:"1.7.1",  file:"Condex-1.7.1.zip",  note:"Registry-Löschung korrigiert, Quellcode-Schutz"},
+  {v:"1.7.0",  file:"Condex-1.7.0.zip",  note:""},
+  {v:"1.6.1",  file:"Condex-1.6.1.zip",  note:""},
+  {v:"1.6.0",  file:"Condex-1.6.0.zip",  note:""},
+  {v:"1.5.4",  file:"Condex-1.5.4.zip",  note:""},
+  {v:"1.5.3",  file:"Condex-1.5.3.zip",  note:""},
+  {v:"1.5.2",  file:"Condex-1.5.2.zip",  note:""},
+  {v:"1.5.1",  file:"Condex-1.5.1.zip",  note:""},
+  {v:"1.5",    file:"Condex-1.5.zip",    note:""},
+  {v:"1.4.11", file:"Condex-1.4.11.zip", note:"Dateischutz, USB-Nutzerschlüssel"},
+  {v:"1.4.10", file:"Condex-1.4.10.zip", note:""},
+  {v:"1.4.9",  file:"Condex-1.4.9.zip",  note:""},
+  {v:"1.4.8",  file:"Condex-1.4.8.zip",  note:""},
+  {v:"1.4.7",  file:"Condex-1.4.7.zip",  note:""},
+  {v:"1.4.6",  file:"Condex-1.4.6.zip",  note:""},
+  {v:"1.4.5",  file:"Condex-1.4.5.zip",  note:""},
+  {v:"1.4.4",  file:"Condex-1.4.4.zip",  note:""},
+  {v:"1.4.3",  file:"Condex-1.4.3.zip",  note:""},
+  {v:"1.4.2",  file:"Condex-1.4.2.zip",  note:"Erste Version mit Passwort- und Lizenzschlüssel-Schutz"},
+];
+
+async function sha256(text){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function check(){
+  const val = document.getElementById("pw").value.trim();
+  if (await sha256(val) === KEY_HASH) {
+    const ul = document.getElementById("versions");
+    VERSIONS.forEach(v => {
+      const li = document.createElement("li");
+      li.innerHTML = 'Condex ' + v.v + ' - <a href="downloads/' + v.file + '" download>Download</a>';
+      ul.appendChild(li);
+    });
+    document.getElementById("login").hidden = true;
+    document.getElementById("list").hidden = false;
+  } else {
+    document.getElementById("msg").textContent = "Falsches Passwort.";
+  }
+}
+
+document.getElementById("ok").addEventListener("click", check);
+document.getElementById("pw").addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+</script>
+</body>
+</html>
