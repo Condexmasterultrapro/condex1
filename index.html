@@ -9,16 +9,42 @@
 <body>
 <h1>Condex Download</h1>
 
-<div id="login">
+<!-- Schritt 1: normales Passwort -->
+<div id="step1">
   <p>Bitte Passwort eingeben:</p>
   <p>
     <input type="password" id="pw" autocomplete="off">
     <button id="ok">OK</button>
   </p>
-  <p id="msg"></p>
+  <p id="msg1"></p>
 </div>
 
+<!-- Schritt 2: Anmelden oder Registrieren -->
+<div id="step2" hidden>
+  <p>
+    <button id="tabLogin">Anmelden</button>
+    <button id="tabReg">Registrieren</button>
+  </p>
+
+  <form id="formLogin" autocomplete="on">
+    <p>E-Mail:<br><input type="email" id="loginEmail" autocomplete="username" required></p>
+    <p>Passwort:<br><input type="password" id="loginPw" autocomplete="current-password" required></p>
+    <p><button type="submit">Anmelden</button></p>
+  </form>
+
+  <form id="formReg" autocomplete="on" hidden>
+    <p>E-Mail:<br><input type="email" id="regEmail" autocomplete="username" required></p>
+    <p>Eigenes Passwort (mind. 6 Zeichen):<br><input type="password" id="regPw" autocomplete="new-password" required></p>
+    <p>Passwort wiederholen:<br><input type="password" id="regPw2" autocomplete="new-password" required></p>
+    <p><button type="submit">Registrieren</button></p>
+  </form>
+
+  <p id="msg2"></p>
+</div>
+
+<!-- Schritt 3: Downloads -->
 <div id="list" hidden>
+  <p>Angemeldet als <span id="who"></span> - <a href="#" id="logout">Abmelden</a></p>
   <p>Versionen:</p>
   <ul id="versions"></ul>
 </div>
@@ -48,30 +74,95 @@ const VERSIONS = [
   {v:"1.4.3",  file:"Condex-1.4.3.zip",  note:""},
   {v:"1.4.2",  file:"Condex-1.4.2.zip",  note:"Erste Version mit Passwort- und Lizenzschlüssel-Schutz"},
 ];
+const STORE = "condex_benutzer";
+const $ = id => document.getElementById(id);
+
+// ---------- Hilfsfunktionen ----------
+function hex(buf){ return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join(""); }
 
 async function sha256(text){
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+  return hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
 }
 
-async function check(){
-  const val = document.getElementById("pw").value.trim();
-  if (await sha256(val) === KEY_HASH) {
-    const ul = document.getElementById("versions");
-    VERSIONS.forEach(v => {
-      const li = document.createElement("li");
-      li.innerHTML = 'Condex ' + v.v + ' - <a href="downloads/' + v.file + '" download>Download</a>';
-      ul.appendChild(li);
-    });
-    document.getElementById("login").hidden = true;
-    document.getElementById("list").hidden = false;
+async function pbkdf2(password, saltHex){
+  const salt = new Uint8Array(saltHex.match(/../g).map(h => parseInt(h, 16)));
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+  return hex(await crypto.subtle.deriveBits({name: "PBKDF2", salt, iterations: 200000, hash: "SHA-256"}, key, 256));
+}
+
+function loadUsers(){
+  try { return JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { return {}; }
+}
+function saveUsers(users){
+  try { localStorage.setItem(STORE, JSON.stringify(users)); return true; } catch (e) { return false; }
+}
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function show(id){
+  ["step1", "step2", "list"].forEach(x => $(x).hidden = (x !== id));
+}
+
+// ---------- Schritt 1: normales Passwort ----------
+async function checkPw(){
+  if (await sha256($("pw").value.trim()) === KEY_HASH) {
+    $("msg1").textContent = "";
+    show("step2");
   } else {
-    document.getElementById("msg").textContent = "Falsches Passwort.";
+    $("msg1").textContent = "Falsches Passwort.";
   }
 }
+$("ok").addEventListener("click", checkPw);
+$("pw").addEventListener("keydown", e => { if (e.key === "Enter") checkPw(); });
 
-document.getElementById("ok").addEventListener("click", check);
-document.getElementById("pw").addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+// ---------- Schritt 2: Anmelden / Registrieren ----------
+function tab(which){
+  $("formLogin").hidden = (which !== "login");
+  $("formReg").hidden = (which !== "reg");
+  $("msg2").textContent = "";
+}
+$("tabLogin").addEventListener("click", () => tab("login"));
+$("tabReg").addEventListener("click", () => tab("reg"));
+
+$("formReg").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = $("regEmail").value.trim().toLowerCase();
+  const pw = $("regPw").value, pw2 = $("regPw2").value;
+  if (!EMAIL_RE.test(email)) { $("msg2").textContent = "Bitte eine gueltige E-Mail-Adresse eingeben."; return; }
+  if (pw.length < 6) { $("msg2").textContent = "Das Passwort muss mindestens 6 Zeichen lang sein."; return; }
+  if (pw !== pw2) { $("msg2").textContent = "Die beiden Passwoerter sind verschieden."; return; }
+  const users = loadUsers();
+  if (users[email]) { $("msg2").textContent = "Diese E-Mail ist hier schon registriert. Bitte anmelden."; return; }
+  const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+  users[email] = { salt, hash: await pbkdf2(pw, salt) };
+  if (!saveUsers(users)) { $("msg2").textContent = "Speichern im Browser nicht moeglich (privates Fenster?)."; return; }
+  enter(email);
+});
+
+$("formLogin").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = $("loginEmail").value.trim().toLowerCase();
+  const u = loadUsers()[email];
+  if (!u || await pbkdf2($("loginPw").value, u.salt) !== u.hash) {
+    $("msg2").textContent = "E-Mail oder Passwort falsch (oder hier noch nicht registriert).";
+    return;
+  }
+  enter(email);
+});
+
+// ---------- Schritt 3: Liste ----------
+function enter(email){
+  $("who").textContent = email;
+  const ul = $("versions");
+  ul.innerHTML = "";
+  VERSIONS.forEach(v => {
+    const li = document.createElement("li");
+    li.innerHTML = 'Condex ' + v.v + ' - <a href="downloads/' + v.file + '" download>Download</a>';
+    ul.appendChild(li);
+  });
+  show("list");
+}
+$("logout").addEventListener("click", e => { e.preventDefault(); location.reload(); });
 </script>
 </body>
 </html>
