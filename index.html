@@ -7,6 +7,23 @@
 <title>Condex Download</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#f1f3f6;color:#222;margin:0;padding:40px 16px;text-align:center}
+h1{font-size:1.6rem;margin:0 0 24px}
+#step1,#step2,#list{max-width:380px;margin:0 auto;background:#fff;border:1px solid #d5d9e0;border-radius:10px;padding:24px;text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+#step1[hidden],#step2[hidden],#list[hidden],form[hidden]{display:none}
+input[type=password],input[type=email]{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #b9bfca;border-radius:6px;font-size:1rem;margin-top:4px}
+input:focus{outline:2px solid #3b6fd4;outline-offset:1px}
+button{font:inherit;padding:8px 16px;border:1px solid #3b6fd4;background:#3b6fd4;color:#fff;border-radius:6px;cursor:pointer}
+button:hover{background:#2f5cb5}
+#tabLogin,#tabReg{background:#fff;color:#3b6fd4}
+#tabLogin:hover,#tabReg:hover{background:#e8eefb}
+a{color:#3b6fd4}
+#msg1,#msg2{color:#b3261e;font-size:.9rem}
+#versions{list-style:none;padding:0;margin:0}
+#versions li{padding:9px 0;border-bottom:1px solid #eceef2}
+#versions li:last-child{border-bottom:none}
+</style>
+<style>
 .cap{display:inline-flex;align-items:center;gap:10px;border:1px solid #888;background:#f9f9f9;padding:12px 16px;cursor:pointer;user-select:none;min-width:260px}
 .capbox{width:22px;height:22px;border:2px solid #666;background:#fff;display:inline-block;box-sizing:border-box;text-align:center;line-height:18px;font-size:18px}
 .cap.load .capbox{border-color:#ccc;border-top-color:#333;border-radius:50%;animation:sp .7s linear infinite}
