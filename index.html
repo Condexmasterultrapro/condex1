@@ -62,19 +62,24 @@ a:hover{border-bottom-color:var(--a)}
 @keyframes sp{to{transform:rotate(360deg)}}
 @keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.logoimg{display:block;width:96px;height:96px;margin:0 auto 6px;filter:drop-shadow(0 10px 18px rgba(30,100,200,.35));animation:pulse 3.5s ease-in-out infinite}
+#step1{text-align:center}
+#step1 p:first-child{font-size:1.05rem;font-weight:600}
+#step1 input{text-align:center;font-size:1.15rem;padding:14px}
+#ok{display:block;width:100%;margin-top:14px;padding:16px 24px;font-size:1.2rem;letter-spacing:.04em}
 </style>
 </head>
 <body>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 <div class="brand">
-  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></div>
+  <img class="logoimg" src="condex-logo.png" alt="Condex">
   <h1>Condex</h1>
   <p class="sub">Download-Bereich</p>
 </div>
 
 <div id="step1">
   <p>Bitte Passwort eingeben:</p>
-  <p><input type="password" id="pw" autocomplete="off"> <button id="ok">OK</button></p>
+  <p><input type="password" id="pw" autocomplete="off"><button id="ok">OK</button></p>
   <p id="msg1"></p>
 </div>
 
