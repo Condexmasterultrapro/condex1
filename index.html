@@ -7,33 +7,70 @@
 <title>Condex Download</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
-body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#f1f3f6;color:#222;margin:0;padding:40px 16px;text-align:center}
-h1{font-size:1.6rem;margin:0 0 24px}
-#step1,#step2,#list{max-width:380px;margin:0 auto;background:#fff;border:1px solid #d5d9e0;border-radius:10px;padding:24px;text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-#step1[hidden],#step2[hidden],#list[hidden],form[hidden]{display:none}
-input[type=password],input[type=email]{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #b9bfca;border-radius:6px;font-size:1rem;margin-top:4px}
-input:focus{outline:2px solid #3b6fd4;outline-offset:1px}
-button{font:inherit;padding:8px 16px;border:1px solid #3b6fd4;background:#3b6fd4;color:#fff;border-radius:6px;cursor:pointer}
-button:hover{background:#2f5cb5}
-#tabLogin,#tabReg{background:#fff;color:#3b6fd4}
-#tabLogin:hover,#tabReg:hover{background:#e8eefb}
-a{color:#3b6fd4}
-#msg1,#msg2{color:#b3261e;font-size:.9rem}
+:root{--a:#4f7cff;--b:#8b5cf6;--ink:#1c2233;--mute:#6b7488}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;padding:48px 16px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);text-align:center;
+ background:linear-gradient(135deg,#e8efff,#f3e8ff,#e0f4ff,#e8efff);background-size:300% 300%;animation:bg 18s ease infinite;overflow-x:hidden}
+@keyframes bg{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.45;z-index:-1;animation:float 14s ease-in-out infinite}
+.b1{width:340px;height:340px;background:#7aa2ff;top:-80px;left:-80px}
+.b2{width:300px;height:300px;background:#c39bff;bottom:-60px;right:-60px;animation-delay:-5s}
+.b3{width:220px;height:220px;background:#7fe3d4;top:45%;left:60%;animation-delay:-9s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-50px) scale(1.15)}}
+.brand{animation:drop .7s cubic-bezier(.2,.8,.2,1) both;margin-bottom:26px}
+.logo{width:64px;height:64px;margin:0 auto 10px;border-radius:18px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;box-shadow:0 10px 26px rgba(79,124,255,.4);animation:pulse 3.5s ease-in-out infinite}
+.logo svg{width:34px;height:34px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+h1{font-size:1.9rem;margin:0;letter-spacing:-.02em;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);margin:6px 0 0;font-size:.95rem}
+@keyframes drop{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+#step1,#step2,#list{max-width:400px;margin:0 auto;text-align:left;padding:28px;border-radius:20px;
+ background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ border:1px solid rgba(255,255,255,.8);box-shadow:0 18px 50px rgba(60,70,120,.16);animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+[hidden]{display:none!important}
+input[type=password],input[type=email]{width:100%;padding:12px 14px;margin-top:5px;border:1.5px solid #d3d9e6;border-radius:12px;font-size:1rem;background:#fff;transition:border-color .2s,box-shadow .2s,transform .2s}
+input:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 4px rgba(79,124,255,.18);transform:translateY(-1px)}
+button{position:relative;overflow:hidden;font:inherit;font-weight:600;padding:11px 20px;border:none;border-radius:12px;color:#fff;cursor:pointer;
+ background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 6px 16px rgba(79,124,255,.35);transition:transform .15s,box-shadow .2s}
+button:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(79,124,255,.45)}
+button:active{transform:translateY(0) scale(.97)}
+button::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg)}
+button:hover::after{animation:shine .8s}
+@keyframes shine{to{left:130%}}
+#tabLogin,#tabReg{background:#fff;color:var(--a);box-shadow:0 2px 8px rgba(60,70,120,.12);margin-right:6px}
+#tabLogin:hover,#tabReg:hover{background:#eef2ff}
+form{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+a{color:var(--a);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+a:hover{border-bottom-color:var(--a)}
+#msg1,#msg2{color:#c0392b;font-size:.9rem;min-height:1.2em;animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 #versions{list-style:none;padding:0;margin:0}
-#versions li{padding:9px 0;border-bottom:1px solid #eceef2}
-#versions li:last-child{border-bottom:none}
-</style>
-<style>
-.cap{display:inline-flex;align-items:center;gap:10px;border:1px solid #888;background:#f9f9f9;padding:12px 16px;cursor:pointer;user-select:none;min-width:260px}
-.capbox{width:22px;height:22px;border:2px solid #666;background:#fff;display:inline-block;box-sizing:border-box;text-align:center;line-height:18px;font-size:18px}
-.cap.load .capbox{border-color:#ccc;border-top-color:#333;border-radius:50%;animation:sp .7s linear infinite}
-.cap.ok .capbox{border-color:#2a7d2a;color:#2a7d2a}
+#versions li{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;margin-bottom:8px;border-radius:12px;background:#fff;border:1px solid #e6eaf3;
+ opacity:0;animation:rise .5s cubic-bezier(.2,.8,.2,1) forwards;transition:transform .2s,box-shadow .2s}
+#versions li:hover{transform:translateX(5px);box-shadow:0 6px 18px rgba(60,70,120,.14)}
+#versions li a{font-weight:600;padding:6px 12px;border-radius:9px;background:#eef2ff}
+#versions li a:hover{background:var(--a);color:#fff}
+.cap{display:inline-flex;align-items:center;gap:12px;border:1.5px solid #d3d9e6;background:#fff;padding:12px 16px;border-radius:12px;cursor:pointer;user-select:none;width:100%;transition:border-color .2s,box-shadow .2s}
+.cap:hover{border-color:var(--a);box-shadow:0 4px 12px rgba(79,124,255,.15)}
+.capbox{width:24px;height:24px;border:2px solid #9aa3b8;border-radius:7px;background:#fff;display:inline-block;text-align:center;line-height:20px;font-size:17px;transition:all .25s}
+.cap.load .capbox{border-color:#d3d9e6;border-top-color:var(--a);border-radius:50%;animation:sp .7s linear infinite}
+.cap.ok{border-color:#27ae60}
+.cap.ok .capbox{border-color:#27ae60;background:#27ae60;color:#fff;animation:pop .35s}
 .cap.ok .capbox::before{content:"\2713"}
 @keyframes sp{to{transform:rotate(360deg)}}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<h1>Condex Download</h1>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="brand">
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></div>
+  <h1>Condex</h1>
+  <p class="sub">Download-Bereich</p>
+</div>
 
 <div id="step1">
   <p>Bitte Passwort eingeben:</p>
@@ -184,9 +221,10 @@ $("forgot").addEventListener("click", async e => {
 function enter(email){
   $("who").textContent = email;
   const ul = $("versions"); ul.innerHTML = "";
-  VERSIONS.forEach(v => {
+  VERSIONS.forEach((v, i) => {
     const li = document.createElement("li");
-    li.innerHTML = 'Condex ' + v.v + ' - <a href="downloads/' + v.file + '" download>Download</a>';
+    li.innerHTML = 'Condex ' + v.v + '<a href="downloads/' + v.file + '" download>Download</a>';
+    li.style.animationDelay = (i * 0.045) + 's';
     ul.appendChild(li);
   });
   show("list");
