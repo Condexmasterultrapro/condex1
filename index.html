@@ -4,112 +4,219 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f6cbd">
 <title>Condex Download</title>
+<link rel="icon" href="condex-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
-:root{--a:#4f7cff;--b:#8b5cf6;--ink:#1c2233;--mute:#6b7488}
+:root{
+  --bg1:#eaf2ff;--bg2:#f3eaff;--bg3:#e1f6ff;
+  --card:rgba(255,255,255,.72);--card-b:rgba(255,255,255,.85);--solid:#fff;
+  --ink:#16213a;--mute:#66728a;--line:#dde4f0;
+  --a:#0f6cbd;--a2:#3f93e6;--b:#7c5cf0;--ok:#1f9d5b;--err:#c93a2d;
+  --shadow:0 24px 60px rgba(40,70,140,.18);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg1:#0c1426;--bg2:#17112e;--bg3:#0a1f2e;
+  --card:rgba(24,32,54,.7);--card-b:rgba(255,255,255,.08);--solid:#1b2540;
+  --ink:#eaf0ff;--mute:#9aa8c7;--line:#2b3658;
+  --a:#4a9bf0;--a2:#7ab6ff;--b:#9b82ff;--shadow:0 24px 60px rgba(0,0,0,.45);}}
 *{box-sizing:border-box}
-html,body{min-height:100%}
-body{margin:0;padding:48px 16px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);text-align:center;
- background:linear-gradient(135deg,#e8efff,#f3e8ff,#e0f4ff,#e8efff);background-size:300% 300%;animation:bg 18s ease infinite;overflow-x:hidden}
-@keyframes bg{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
-.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.45;z-index:-1;animation:float 14s ease-in-out infinite}
-.b1{width:340px;height:340px;background:#7aa2ff;top:-80px;left:-80px}
-.b2{width:300px;height:300px;background:#c39bff;bottom:-60px;right:-60px;animation-delay:-5s}
-.b3{width:220px;height:220px;background:#7fe3d4;top:45%;left:60%;animation-delay:-9s}
-@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-50px) scale(1.15)}}
-.brand{animation:drop .7s cubic-bezier(.2,.8,.2,1) both;margin-bottom:26px}
-.logo{width:64px;height:64px;margin:0 auto 10px;border-radius:18px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;box-shadow:0 10px 26px rgba(79,124,255,.4);animation:pulse 3.5s ease-in-out infinite}
-.logo svg{width:34px;height:34px}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-h1{font-size:1.9rem;margin:0;letter-spacing:-.02em;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--mute);margin:6px 0 0;font-size:.95rem}
-@keyframes drop{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
-#step1,#step2,#list{max-width:400px;margin:0 auto;text-align:left;padding:28px;border-radius:20px;
- background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
- border:1px solid rgba(255,255,255,.8);box-shadow:0 18px 50px rgba(60,70,120,.16);animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);
+  background:linear-gradient(130deg,var(--bg1),var(--bg2),var(--bg3),var(--bg1));background-size:320% 320%;animation:bg 22s ease infinite;
+  padding:56px 16px 40px;overflow-x:hidden;display:flex;flex-direction:column;align-items:center}
+@keyframes bg{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(circle,rgba(80,110,180,.22) 1px,transparent 1.3px);background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%)}
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:-1;left:0;top:0;
+  background:radial-gradient(circle,rgba(79,140,255,.28),transparent 65%);transform:translate(-50%,-50%);transition:opacity .4s;opacity:0}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;z-index:-1;animation:float 16s ease-in-out infinite}
+.b1{width:380px;height:380px;background:#7aa9ff;top:-120px;left:-100px}
+.b2{width:340px;height:340px;background:#c4a2ff;bottom:-90px;right:-80px;animation-delay:-6s}
+.b3{width:240px;height:240px;background:#7fe3d4;top:48%;left:62%;animation-delay:-10s;opacity:.35}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(46px,-56px) scale(1.14)}}
+
+/* Kopf */
+.brand{text-align:center;margin-bottom:26px;animation:drop .8s cubic-bezier(.2,.8,.2,1) both}
+.logowrap{position:relative;width:112px;height:112px;margin:0 auto 10px;display:grid;place-items:center}
+.logowrap::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 0deg,var(--a),var(--b),var(--a2),var(--a));
+  filter:blur(14px);opacity:.55;animation:spin 8s linear infinite}
+.logowrap img{position:relative;width:96px;height:96px;filter:drop-shadow(0 12px 20px rgba(15,108,189,.4));animation:bob 4.5s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes drop{from{opacity:0;transform:translateY(-22px)}to{opacity:1;transform:none}}
+h1{margin:0;font-size:2.6rem;font-weight:800;letter-spacing:-.035em;line-height:1.05;
+  background:linear-gradient(90deg,var(--a),var(--b) 60%,var(--a2));background-size:200% 100%;animation:shimmer 7s linear infinite;
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes shimmer{to{background-position:200% 0}}
+.sub{margin:8px 0 14px;color:var(--mute);font-size:1.02rem}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chip{font-size:.78rem;font-weight:600;color:var(--a);background:var(--card);border:1px solid var(--card-b);padding:5px 12px;border-radius:99px;
+  box-shadow:0 4px 14px rgba(40,70,140,.1);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+
+/* Schritte */
+.steps{display:flex;align-items:center;gap:8px;margin:0 auto 18px;animation:drop .9s .1s cubic-bezier(.2,.8,.2,1) both}
+.dot{display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;color:var(--mute);transition:color .3s}
+.dot i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-style:normal;font-size:.75rem;background:var(--card);border:1.5px solid var(--line);transition:all .35s}
+.dot.act{color:var(--ink)}.dot.act i{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(80,100,240,.4);transform:scale(1.1)}
+.dot.done i{background:var(--ok);color:#fff;border-color:transparent}
+.dot.done i::before{content:"\2713"}.dot.done i span{display:none}
+.bar{width:34px;height:2px;border-radius:2px;background:var(--line);overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));transition:width .5s}
+.bar.on b{width:100%}
+
+/* Karten */
+#step1,#step2,#list{width:100%;max-width:440px;text-align:left;padding:30px;border-radius:26px;position:relative;
+  background:var(--card);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
+  border:1px solid var(--card-b);box-shadow:var(--shadow);animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+#list{max-width:560px}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
 [hidden]{display:none!important}
-input[type=password],input[type=email]{width:100%;padding:12px 14px;margin-top:5px;border:1.5px solid #d3d9e6;border-radius:12px;font-size:1rem;background:#fff;transition:border-color .2s,box-shadow .2s,transform .2s}
-input:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 4px rgba(79,124,255,.18);transform:translateY(-1px)}
-button{position:relative;overflow:hidden;font:inherit;font-weight:600;padding:11px 20px;border:none;border-radius:12px;color:#fff;cursor:pointer;
- background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 6px 16px rgba(79,124,255,.35);transition:transform .15s,box-shadow .2s}
-button:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(79,124,255,.45)}
-button:active{transform:translateY(0) scale(.97)}
-button::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg)}
+h2{margin:0 0 4px;font-size:1.3rem;letter-spacing:-.02em}
+.lead{margin:0 0 18px;color:var(--mute);font-size:.93rem}
+#step1{text-align:center}
+.lock{width:54px;height:54px;margin:0 auto 12px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 10px 24px rgba(80,100,240,.4)}
+.lock svg{width:26px;height:26px}
+label{display:block;font-size:.82rem;font-weight:600;color:var(--mute);margin:0 0 6px}
+.field{margin-bottom:14px}
+input[type=password],input[type=email],input[type=text]{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;font:inherit;font-size:1rem;color:var(--ink);background:var(--solid);transition:border-color .2s,box-shadow .2s,transform .2s}
+input::placeholder{color:#9aa6bd}
+input:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 4px rgba(63,147,230,.22);transform:translateY(-1px)}
+#step1 input{text-align:center;font-size:1.2rem;letter-spacing:.3em;padding:16px}
+button{position:relative;overflow:hidden;font:inherit;font-weight:700;color:#fff;border:none;border-radius:14px;cursor:pointer;padding:14px 22px;
+  background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 10px 24px rgba(70,100,230,.38);transition:transform .15s,box-shadow .2s}
+button:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(70,100,230,.5)}
+button:active{transform:scale(.97)}
+button::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg)}
 button:hover::after{animation:shine .8s}
 @keyframes shine{to{left:130%}}
-#tabLogin,#tabReg{background:#fff;color:var(--a);box-shadow:0 2px 8px rgba(60,70,120,.12);margin-right:6px}
-#tabLogin:hover,#tabReg:hover{background:#eef2ff}
+#ok,form button[type=submit]{width:100%;font-size:1.05rem;padding:16px}
+#ok{margin-top:14px;font-size:1.15rem;letter-spacing:.04em}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:16px;background:rgba(120,140,190,.14);margin-bottom:20px}
+.tabs button{background:transparent;color:var(--mute);box-shadow:none;padding:11px;border-radius:12px}
+.tabs button::after{display:none}
+.tabs button:hover{transform:none;box-shadow:none;color:var(--ink)}
+.tabs button.act{background:var(--solid);color:var(--a);box-shadow:0 4px 14px rgba(40,70,140,.15)}
 form{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
-a{color:var(--a);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
-a:hover{border-bottom-color:var(--a)}
-#msg1,#msg2{color:#c0392b;font-size:.9rem;min-height:1.2em;animation:shake .4s}
+a{color:var(--a);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+.small{font-size:.85rem;margin-top:14px;text-align:center}
+#msg1,#msg2{min-height:1.3em;margin:12px 0 0;font-size:.88rem;font-weight:600;color:var(--err);text-align:center}
+#msg1:not(:empty),#msg2:not(:empty){animation:shake .4s}
+#msg2.good{color:var(--ok)}
 @keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
-#versions{list-style:none;padding:0;margin:0}
-#versions li{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;margin-bottom:8px;border-radius:12px;background:#fff;border:1px solid #e6eaf3;
- opacity:0;animation:rise .5s cubic-bezier(.2,.8,.2,1) forwards;transition:transform .2s,box-shadow .2s}
-#versions li:hover{transform:translateX(5px);box-shadow:0 6px 18px rgba(60,70,120,.14)}
-#versions li a{font-weight:600;padding:6px 12px;border-radius:9px;background:#eef2ff}
-#versions li a:hover{background:var(--a);color:#fff}
-.cap{display:inline-flex;align-items:center;gap:12px;border:1.5px solid #d3d9e6;background:#fff;padding:12px 16px;border-radius:12px;cursor:pointer;user-select:none;width:100%;transition:border-color .2s,box-shadow .2s}
-.cap:hover{border-color:var(--a);box-shadow:0 4px 12px rgba(79,124,255,.15)}
-.capbox{width:24px;height:24px;border:2px solid #9aa3b8;border-radius:7px;background:#fff;display:inline-block;text-align:center;line-height:20px;font-size:17px;transition:all .25s}
-.cap.load .capbox{border-color:#d3d9e6;border-top-color:var(--a);border-radius:50%;animation:sp .7s linear infinite}
-.cap.ok{border-color:#27ae60}
-.cap.ok .capbox{border-color:#27ae60;background:#27ae60;color:#fff;animation:pop .35s}
+
+/* Captcha (nur optisch) */
+.cap{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);background:var(--solid);padding:13px 16px;border-radius:14px;cursor:pointer;user-select:none;margin:4px 0 16px;transition:border-color .2s,box-shadow .2s}
+.cap:hover{border-color:var(--a);box-shadow:0 6px 16px rgba(63,147,230,.18)}
+.capbox{width:24px;height:24px;border:2px solid #9aa6bd;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:15px;transition:all .25s}
+.cap.load .capbox{border-color:var(--line);border-top-color:var(--a);border-radius:50%;animation:sp .7s linear infinite}
+.cap.ok{border-color:var(--ok)}.cap.ok .capbox{background:var(--ok);border-color:var(--ok);animation:pop .35s}
 .cap.ok .capbox::before{content:"\2713"}
+.captxt{font-size:.93rem;font-weight:500}
 @keyframes sp{to{transform:rotate(360deg)}}
 @keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+
+/* Liste */
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.who{font-size:.85rem;color:var(--mute);display:flex;align-items:center;gap:8px;min-width:0}
+.who .av{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;font-size:.85rem;background:linear-gradient(135deg,var(--a),var(--b))}
+.who span.em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px;color:var(--ink);font-weight:600}
+#q{margin-bottom:14px;padding-left:42px;background:var(--solid) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%239aa6bd' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E") 14px 50%/18px no-repeat}
+#versions{list-style:none;margin:0;padding:0;max-height:min(58vh,520px);overflow:auto;padding-right:4px;scrollbar-width:thin}
+#versions li{display:flex;align-items:center;gap:14px;padding:13px 14px;margin-bottom:9px;border-radius:16px;background:var(--solid);border:1px solid var(--line);
+  opacity:0;animation:rise .5s cubic-bezier(.2,.8,.2,1) forwards;transition:transform .2s,box-shadow .2s,border-color .2s}
+#versions li:hover{transform:translateX(5px);border-color:var(--a2);box-shadow:0 10px 26px rgba(40,90,180,.16)}
+#versions li.latest{border-color:transparent;background:linear-gradient(var(--solid),var(--solid)) padding-box,linear-gradient(120deg,var(--a),var(--b)) border-box;border:1.5px solid transparent}
+.ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(63,147,230,.18),rgba(124,92,240,.18))}
+.ico svg{width:20px;height:20px}
+.meta{flex:1;min-width:0}
+.meta b{display:flex;align-items:center;gap:8px;font-size:1rem}
+.meta small{color:var(--mute);font-size:.78rem}
+.new{font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#fff;padding:3px 8px;border-radius:99px;background:linear-gradient(120deg,var(--a),var(--b));animation:pulsebadge 2.4s ease-in-out infinite}
+@keyframes pulsebadge{50%{box-shadow:0 0 0 6px rgba(124,92,240,.0),0 0 14px rgba(124,92,240,.55)}}
+.dl{flex:none;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:11px;font-weight:700;font-size:.88rem;color:var(--a);background:rgba(63,147,230,.14);transition:all .2s}
+.dl svg{width:16px;height:16px;transition:transform .25s}
+.dl:hover{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;text-decoration:none}
+.dl:hover svg{transform:translateY(2px)}
+.dl.done{background:var(--ok);color:#fff}
+.none{text-align:center;color:var(--mute);padding:18px;font-size:.92rem}
+.foot{margin-top:26px;font-size:.8rem;color:var(--mute);text-align:center;animation:drop 1s .3s both}
+.hint{text-align:center;color:var(--mute);font-size:.8rem;margin-top:12px}
+@media (max-width:480px){h1{font-size:2.1rem}.dot span.t{display:none}#step1,#step2,#list{padding:22px}.dl span{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-.logoimg{display:block;width:96px;height:96px;margin:0 auto 6px;filter:drop-shadow(0 10px 18px rgba(30,100,200,.35));animation:pulse 3.5s ease-in-out infinite}
-#step1{text-align:center}
-#step1 p:first-child{font-size:1.05rem;font-weight:600}
-#step1 input{text-align:center;font-size:1.15rem;padding:14px}
-#ok{display:block;width:100%;margin-top:14px;padding:16px 24px;font-size:1.2rem;letter-spacing:.04em}
 </style>
 </head>
 <body>
+<div id="glow"></div>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-<div class="brand">
-  <img class="logoimg" src="condex-logo.png" alt="Condex">
+
+<header class="brand">
+  <div class="logowrap"><img src="condex-logo.png" alt="Condex"></div>
   <h1>Condex</h1>
   <p class="sub">Download-Bereich</p>
-</div>
+  <div class="chips"><span class="chip">Windows 11</span><span class="chip">Dateisuche</span><span class="chip">KI-Bildsuche</span></div>
+</header>
 
+<nav class="steps" id="steps" aria-label="Fortschritt">
+  <div class="dot act" data-s="1"><i><span>1</span></i><span class="t">Passwort</span></div>
+  <div class="bar"><b></b></div>
+  <div class="dot" data-s="2"><i><span>2</span></i><span class="t">Konto</span></div>
+  <div class="bar"><b></b></div>
+  <div class="dot" data-s="3"><i><span>3</span></i><span class="t">Download</span></div>
+</nav>
+
+<main style="width:100%;display:flex;justify-content:center">
 <div id="step1">
-  <p>Bitte Passwort eingeben:</p>
-  <p><input type="password" id="pw" autocomplete="off"><button id="ok">OK</button></p>
+  <div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></div>
+  <h2>Willkommen</h2>
+  <p class="lead">Bitte gib das Condex-Passwort ein.</p>
+  <input type="password" id="pw" autocomplete="off" placeholder="••••" aria-label="Passwort">
+  <button id="ok">OK</button>
   <p id="msg1"></p>
 </div>
 
 <div id="step2" hidden>
-  <p><button id="tabLogin">Anmelden</button> <button id="tabReg">Registrieren</button></p>
+  <div class="tabs"><button id="tabLogin" class="act" type="button">Anmelden</button><button id="tabReg" type="button">Registrieren</button></div>
 
   <form id="formLogin">
-    <p>E-Mail:<br><input type="email" id="loginEmail" autocomplete="username" required></p>
-    <p>Passwort:<br><input type="password" id="loginPw" autocomplete="current-password" required></p>
-    <p><span class="cap" data-cap><span class="capbox"></span> <span class="captxt">Ich bin kein Roboter</span></span></p>
-    <p><button type="submit">Anmelden</button></p>
-    <p><a href="#" id="forgot">Passwort vergessen?</a></p>
+    <div class="field"><label for="loginEmail">E-Mail</label><input type="email" id="loginEmail" autocomplete="username" placeholder="name@beispiel.ch" required></div>
+    <div class="field"><label for="loginPw">Passwort</label><input type="password" id="loginPw" autocomplete="current-password" placeholder="Dein Passwort" required></div>
+    <div class="cap" data-cap><span class="capbox"></span><span class="captxt">Ich bin kein Roboter</span></div>
+    <button type="submit">Anmelden</button>
+    <p class="small"><a href="#" id="forgot">Passwort vergessen?</a></p>
   </form>
 
   <form id="formReg" hidden>
-    <p>E-Mail:<br><input type="email" id="regEmail" autocomplete="username" required></p>
-    <p>Eigenes Passwort (mind. 6 Zeichen):<br><input type="password" id="regPw" autocomplete="new-password" required></p>
-    <p>Passwort wiederholen:<br><input type="password" id="regPw2" autocomplete="new-password" required></p>
-    <p><span class="cap" data-cap><span class="capbox"></span> <span class="captxt">Ich bin kein Roboter</span></span></p>
-    <p><button type="submit">Registrieren</button></p>
+    <div class="field"><label for="regEmail">E-Mail</label><input type="email" id="regEmail" autocomplete="username" placeholder="name@beispiel.ch" required></div>
+    <div class="field"><label for="regPw">Eigenes Passwort (mind. 6 Zeichen)</label><input type="password" id="regPw" autocomplete="new-password" placeholder="Neues Passwort" required></div>
+    <div class="field"><label for="regPw2">Passwort wiederholen</label><input type="password" id="regPw2" autocomplete="new-password" placeholder="Nochmals eingeben" required></div>
+    <div class="cap" data-cap><span class="capbox"></span><span class="captxt">Ich bin kein Roboter</span></div>
+    <button type="submit">Registrieren</button>
   </form>
 
   <p id="msg2"></p>
 </div>
 
 <div id="list" hidden>
-  <p>Angemeldet als <span id="who"></span> - <a href="#" id="logout">Abmelden</a></p>
-  <p>Versionen:</p>
+  <div class="top">
+    <div class="who"><span class="av" id="av">?</span><span class="em" id="who"></span></div>
+    <a href="#" id="logout">Abmelden</a>
+  </div>
+  <h2>Versionen</h2>
+  <p class="lead"><span id="count"></span> verfügbar – die neueste steht oben.</p>
+  <input type="text" id="q" placeholder="Version suchen, z. B. 1.6" autocomplete="off" aria-label="Version suchen" style="padding-left:42px">
   <ul id="versions"></ul>
+  <p class="hint">Download als ZIP-Datei · danach entpacken und <b>start.bat</b> ausführen</p>
 </div>
+</main>
+
+<p class="foot">Condex · Dateisuche für Windows</p>
 
 <script>
 const KEY_HASH = "2bc164b383ec4cdbd02f2fd67b65667ea99ce787fe7bd975e3dfef05c875f393";
@@ -137,6 +244,7 @@ const VERSIONS = [
   {v:"1.4.3",  file:"Condex-1.4.3.zip",  note:""},
   {v:"1.4.2",  file:"Condex-1.4.2.zip",  note:"Erste Version mit Passwort- und Lizenzschlüssel-Schutz"},
 ];
+const SIZES = {"Condex-1.6.1.zip": 2534323, "Condex-1.5.2.zip": 1255007, "Condex-1.4.5.zip": 1194477, "Condex-1.5.zip": 1253170, "Condex-1.7.1.zip": 2381235, "Condex-1.5.4.zip": 1414988, "Condex-1.4.4.zip": 1193035, "Condex-1.4.8.zip": 1199933, "Condex-1.7.4.zip": 2387490, "Condex-1.7.0.zip": 2377344, "Condex-1.4.2.zip": 1189480, "Condex-1.4.7.zip": 1198975, "Condex-1.5.1.zip": 1407277, "Condex-1.7.3.zip": 2386706, "Condex-1.4.3.zip": 1189679, "Condex-1.4.10.zip": 1203489, "Condex-1.4.11.zip": 1207146, "Condex-1.6.0.zip": 1421893, "Condex-1.7.2.zip": 2386153, "Condex-1.4.9.zip": 1202970, "Condex-1.4.6.zip": 1197242, "Condex-1.5.3.zip": 1256057};
 const SB_URL = "https://yvulnrrfkwmaxrqkqnjg.supabase.co";
 const SB_KEY = "sb_publishable_1V-Vw5SKsVA8NykbmDXl4A_VmWH5ivA";
 const $ = id => document.getElementById(id);
@@ -148,7 +256,24 @@ async function sha256(t){
   return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join("");
 }
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-function show(id){ ["step1","step2","list"].forEach(x => $(x).hidden = (x !== id)); }
+
+// ---------- Schritte ----------
+const STEP_NO = {step1: 1, step2: 2, list: 3};
+function show(id){
+  ["step1","step2","list"].forEach(x => $(x).hidden = (x !== id));
+  const n = STEP_NO[id];
+  document.querySelectorAll(".dot").forEach(d => {
+    const s = +d.dataset.s;
+    d.classList.toggle("act", s === n);
+    d.classList.toggle("done", s < n);
+  });
+  document.querySelectorAll(".bar").forEach((b, i) => b.classList.toggle("on", i + 1 < n));
+}
+
+// ---------- Leuchtfleck folgt der Maus ----------
+const glow = $("glow");
+addEventListener("pointermove", e => { glow.style.opacity = 1; glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px"; }, {passive: true});
+addEventListener("pointerleave", () => glow.style.opacity = 0);
 
 // ---------- Captcha (nur optisch, schuetzt nicht vor Bots) ----------
 document.querySelectorAll("[data-cap]").forEach(c => {
@@ -158,10 +283,10 @@ document.querySelectorAll("[data-cap]").forEach(c => {
     setTimeout(() => { c.classList.remove("load"); c.classList.add("ok"); }, 900 + Math.random() * 700);
   });
 });
+function msg2(t, good){ $("msg2").textContent = t; $("msg2").classList.toggle("good", !!good); }
 function capOk(form){
-  const c = form.querySelector("[data-cap]");
-  if (c.classList.contains("ok")) return true;
-  $("msg2").textContent = "Bitte zuerst bestaetigen: Ich bin kein Roboter.";
+  if (form.querySelector("[data-cap]").classList.contains("ok")) return true;
+  msg2("Bitte zuerst bestaetigen: Ich bin kein Roboter.");
   return false;
 }
 function redirect(){ return location.origin + location.pathname; }
@@ -175,19 +300,23 @@ function fehler(m){
 }
 
 async function checkPw(){
-  if (await sha256($("pw").value.trim()) !== KEY_HASH) { $("msg1").textContent = "Falsches Passwort."; return; }
+  if (await sha256($("pw").value.trim()) !== KEY_HASH) { $("msg1").textContent = ""; void $("msg1").offsetWidth; $("msg1").textContent = "Falsches Passwort."; return; }
   $("msg1").textContent = "";
   if (sb) {
     const { data } = await sb.auth.getSession();
     if (data && data.session) { enter(data.session.user.email); return; }
   }
   show("step2");
-  if (!sb) $("msg2").textContent = "Login-Dienst nicht erreichbar.";
+  if (!sb) msg2("Login-Dienst nicht erreichbar.");
 }
 $("ok").addEventListener("click", checkPw);
 $("pw").addEventListener("keydown", e => { if (e.key === "Enter") checkPw(); });
 
-function tab(w){ $("formLogin").hidden = (w !== "login"); $("formReg").hidden = (w !== "reg"); $("msg2").textContent = ""; }
+function tab(w){
+  $("formLogin").hidden = (w !== "login"); $("formReg").hidden = (w !== "reg");
+  $("tabLogin").classList.toggle("act", w === "login"); $("tabReg").classList.toggle("act", w === "reg");
+  msg2("");
+}
 $("tabLogin").addEventListener("click", () => tab("login"));
 $("tabReg").addEventListener("click", () => tab("reg"));
 
@@ -195,46 +324,68 @@ $("formReg").addEventListener("submit", async e => {
   e.preventDefault();
   if (!capOk($("formReg"))) return;
   const email = $("regEmail").value.trim().toLowerCase(), pw = $("regPw").value;
-  if (!EMAIL_RE.test(email)) { $("msg2").textContent = "Bitte eine gueltige E-Mail-Adresse eingeben."; return; }
-  if (pw.length < 6) { $("msg2").textContent = "Das Passwort muss mindestens 6 Zeichen lang sein."; return; }
-  if (pw !== $("regPw2").value) { $("msg2").textContent = "Die beiden Passwoerter sind verschieden."; return; }
-  $("msg2").textContent = "Bitte warten ...";
+  if (!EMAIL_RE.test(email)) { msg2("Bitte eine gueltige E-Mail-Adresse eingeben."); return; }
+  if (pw.length < 6) { msg2("Das Passwort muss mindestens 6 Zeichen lang sein."); return; }
+  if (pw !== $("regPw2").value) { msg2("Die beiden Passwoerter sind verschieden."); return; }
+  msg2("Bitte warten ...", true);
   const { data, error } = await sb.auth.signUp({ email, password: pw, options: { emailRedirectTo: redirect() } });
-  if (error) { $("msg2").textContent = fehler(error.message); return; }
+  if (error) { msg2(fehler(error.message)); return; }
   if (data.session) { enter(email); return; }
-  if (data.user && data.user.identities && data.user.identities.length === 0) { $("msg2").textContent = fehler("already registered"); return; }
-  $("msg2").textContent = "Fast fertig: Wir haben dir eine E-Mail geschickt. Bitte den Link darin anklicken, dann hier anmelden.";
+  if (data.user && data.user.identities && data.user.identities.length === 0) { msg2(fehler("already registered")); return; }
+  msg2("Fast fertig: Wir haben dir eine E-Mail geschickt. Bitte den Link darin anklicken, dann hier anmelden.", true);
 });
 
 $("formLogin").addEventListener("submit", async e => {
   e.preventDefault();
   if (!capOk($("formLogin"))) return;
-  $("msg2").textContent = "Bitte warten ...";
+  msg2("Bitte warten ...", true);
   const email = $("loginEmail").value.trim().toLowerCase();
   const { error } = await sb.auth.signInWithPassword({ email, password: $("loginPw").value });
-  if (error) { $("msg2").textContent = fehler(error.message); return; }
+  if (error) { msg2(fehler(error.message)); return; }
   enter(email);
 });
 
 $("forgot").addEventListener("click", async e => {
   e.preventDefault();
   const email = $("loginEmail").value.trim().toLowerCase();
-  if (!EMAIL_RE.test(email)) { $("msg2").textContent = "Bitte oben deine E-Mail eingeben."; return; }
+  if (!EMAIL_RE.test(email)) { msg2("Bitte oben deine E-Mail eingeben."); return; }
   const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: redirect() });
-  $("msg2").textContent = error ? fehler(error.message) : "Falls die E-Mail registriert ist, wurde ein Link zum Zuruecksetzen gesendet.";
+  msg2(error ? fehler(error.message) : "Falls die E-Mail registriert ist, wurde ein Link zum Zuruecksetzen gesendet.", !error);
 });
 
-function enter(email){
-  $("who").textContent = email;
+// ---------- Download-Liste ----------
+const ICON_FILE = '<svg viewBox="0 0 24 24" fill="none" stroke="#3f7fe0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>';
+const ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>';
+function mb(file){ const b = SIZES[file]; return b ? (b / 1048576).toFixed(1).replace(".", ",") + " MB" : ""; }
+
+function renderList(filter){
   const ul = $("versions"); ul.innerHTML = "";
-  VERSIONS.forEach((v, i) => {
+  const f = (filter || "").trim().toLowerCase();
+  const items = VERSIONS.filter(v => !f || v.v.toLowerCase().includes(f));
+  if (!items.length) { ul.innerHTML = '<li class="none" style="opacity:1;border:none;background:none">Keine Version gefunden.</li>'; return; }
+  items.forEach((v, i) => {
     const li = document.createElement("li");
-    li.innerHTML = 'Condex ' + v.v + '<a href="downloads/' + v.file + '" download>Download</a>';
-    li.style.animationDelay = (i * 0.045) + 's';
+    if (v.latest) li.className = "latest";
+    li.style.animationDelay = (i * 0.04) + "s";
+    li.innerHTML = '<div class="ico">' + ICON_FILE + '</div>' +
+      '<div class="meta"><b>Condex ' + v.v + (v.latest ? ' <span class="new">Neu</span>' : '') + '</b><small>ZIP · ' + mb(v.file) + '</small></div>' +
+      '<a class="dl" href="downloads/' + v.file + '" download>' + ICON_DL + '<span>Download</span></a>';
+    li.querySelector(".dl").addEventListener("click", function(){
+      const a = this; a.classList.add("done"); a.querySelector("span").textContent = "Geladen";
+      setTimeout(() => { a.classList.remove("done"); a.querySelector("span").textContent = "Download"; }, 2600);
+    });
     ul.appendChild(li);
   });
+}
+function enter(email){
+  $("who").textContent = email;
+  $("av").textContent = (email[0] || "?").toUpperCase();
+  $("count").textContent = VERSIONS.length + " Versionen";
+  $("q").value = "";
+  renderList("");
   show("list");
 }
+$("q").addEventListener("input", e => renderList(e.target.value));
 $("logout").addEventListener("click", async e => { e.preventDefault(); if (sb) await sb.auth.signOut(); location.reload(); });
 </script>
 </body>
