@@ -1,7 +1,7 @@
 {
- "version": "1.7.5",
- "file": "downloads/Condex-1.7.5.zip",
- "sha256": "39bdd6723cd845220f0a1a5948b40f7bab52d1b1b7b416be6ada087583a14458",
- "size": 2393423,
- "notes": "Auto-Update"
+ "version": "1.7.6",
+ "file": "downloads/Condex-1.7.6.zip",
+ "sha256": "d7bbd32db07b3dff89e23d3591d94c0a49280189b1bd64045548afc4baff2e33",
+ "size": 2408095,
+ "notes": "Setup-Assistent"
 }
