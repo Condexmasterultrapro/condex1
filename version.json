@@ -1,7 +1,7 @@
 {
- "version": "1.7.7",
- "file": "downloads/Condex-1.7.7.zip",
- "sha256": "7124ffdf67f799a4371538f4ea31ff14ca3c70643140cf2686414bc684e815dd",
- "size": 2409843,
- "notes": "Update-Fenster mit Fortschritt, automatischer Neustart ohne Passwort."
+ "version": "1.7.8",
+ "file": "downloads/Condex-1.7.8.zip",
+ "sha256": "9858f41ecfeb9371384f9d92fb60f84b2e2fc358e26140b2990886ee1f784529",
+ "size": 2412386,
+ "notes": "Auto-Update jetzt auch für Condex.exe (die neue exe wird im Hintergrund auf deinem PC gebaut)."
 }
