@@ -1,7 +1,7 @@
 {
- "version": "1.7.10",
- "file": "downloads/Condex-1.7.10.zip",
- "sha256": "cab596289598996d4d78c52e414f951b3acf1de33247006a5eca4a9acea4c837",
- "size": 2413893,
- "notes": "Alte Version wird nach dem Update aufgeräumt. Einstellungen zeigen die Version und suchen nach Updates."
+ "version": "1.7.11",
+ "file": "downloads/Condex-1.7.11.zip",
+ "sha256": "3f8190f34312a88ada7adc6efdaf840cb464011632cd40869907786bd51035bd",
+ "size": 2414065,
+ "notes": "Der Setup-Assistent startet nach jedem build.bat."
 }
