@@ -1,7 +1,7 @@
 {
- "version": "1.7.8",
- "file": "downloads/Condex-1.7.8.zip",
- "sha256": "9858f41ecfeb9371384f9d92fb60f84b2e2fc358e26140b2990886ee1f784529",
- "size": 2412386,
- "notes": "Auto-Update jetzt auch für Condex.exe (die neue exe wird im Hintergrund auf deinem PC gebaut)."
+ "version": "1.7.9",
+ "file": "downloads/Condex-1.7.9.zip",
+ "sha256": "15363fd5ea4cbe95686a2516aa71ca9dd9fa16efe3fbde314c336e67df760e95",
+ "size": 2412476,
+ "notes": "Testversion: identisch mit 1.7.8, nur zum Testen des Updates."
 }
