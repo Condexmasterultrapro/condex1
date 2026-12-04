@@ -150,6 +150,14 @@ a:hover{text-decoration:underline}
 .hint{text-align:center;color:var(--mute);font-size:.8rem;margin-top:12px}
 @media (max-width:480px){h1{font-size:2.1rem}.dot span.t{display:none}#step1,#step2,#list{padding:22px}.dl span{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.old{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+#latest{list-style:none;margin:0;padding:0}
+#latest li{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:var(--solid);border:1.5px solid transparent;
+  background:linear-gradient(var(--solid),var(--solid)) padding-box,linear-gradient(120deg,var(--a),var(--b)) border-box;box-shadow:0 10px 26px rgba(70,100,230,.16)}
+#oldform{display:grid;gap:10px;margin-top:4px}
+#oldmsg{min-height:1.2em;margin:10px 0 0;font-size:.88rem;font-weight:600;color:var(--err);text-align:center}
+.dl.busy{opacity:.7;pointer-events:none}
+@media (max-width:480px){#oldform{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -208,11 +216,27 @@ a:hover{text-decoration:underline}
     <div class="who"><span class="av" id="av">?</span><span class="em" id="who"></span></div>
     <a href="#" id="logout">Abmelden</a>
   </div>
-  <h2>Versionen</h2>
-  <p class="lead"><span id="count"></span> verfügbar – die neueste steht oben.</p>
-  <input type="text" id="q" placeholder="Version suchen, z. B. 1.6" autocomplete="off" aria-label="Version suchen" style="padding-left:42px">
-  <ul id="versions"></ul>
+  <h2>Neueste Version</h2>
+  <p class="lead">Immer die aktuelle Version – hier herunterladen.</p>
+  <ul id="latest"></ul>
   <p class="hint">Download als ZIP-Datei · danach entpacken und <b>start.bat</b> ausführen</p>
+
+  <div class="old">
+    <h2>Ältere Versionen</h2>
+    <div id="oldlock">
+      <p class="lead">Ältere Versionen sind durch ein eigenes Passwort geschützt.</p>
+      <form id="oldform">
+        <input type="password" id="oldpw" autocomplete="off" placeholder="Passwort für ältere Versionen" aria-label="Passwort für ältere Versionen">
+        <button type="submit" id="oldok">Freischalten</button>
+      </form>
+      <p id="oldmsg"></p>
+    </div>
+    <div id="oldbox" hidden>
+      <p class="lead"><span id="count"></span> ältere Versionen.</p>
+      <input type="text" id="q" placeholder="Version suchen, z. B. 1.6" autocomplete="off" aria-label="Version suchen" style="padding-left:42px">
+      <ul id="versions"></ul>
+    </div>
+  </div>
 </div>
 </main>
 
@@ -365,31 +389,92 @@ const ICON_FILE = '<svg viewBox="0 0 24 24" fill="none" stroke="#3f7fe0" stroke-
 const ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>';
 function mb(file){ const b = SIZES[file]; return b ? (b / 1048576).toFixed(1).replace(".", ",") + " MB" : ""; }
 
-function renderList(filter){
+const LATEST = VERSIONS.find(v => v.latest) || VERSIONS[0];
+const OLD = VERSIONS.filter(v => v !== LATEST);
+let OLDPW = null;                         // nur im Speicher dieser Seite, nie gespeichert
+
+async function decryptFile(buf, pw){
+  const u = new Uint8Array(buf);
+  if (u.length < 48 || String.fromCharCode(u[0], u[1], u[2], u[3]) !== "CDX1") throw new Error("format");
+  const salt = u.slice(4, 20), iv = u.slice(20, 32), data = u.slice(32);
+  const km = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({name: "PBKDF2", salt, iterations: 200000, hash: "SHA-256"}, km, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+  return crypto.subtle.decrypt({name: "AES-GCM", iv}, key, data);
+}
+
+function row(v, i, locked){
+  const li = document.createElement("li");
+  li.style.animationDelay = (i * 0.04) + "s";
+  const link = locked
+    ? '<a class="dl" href="#" data-f="' + v.file + '">' + ICON_DL + '<span>Download</span></a>'
+    : '<a class="dl" href="downloads/' + v.file + '" download>' + ICON_DL + '<span>Download</span></a>';
+  li.innerHTML = '<div class="ico">' + ICON_FILE + '</div>' +
+    '<div class="meta"><b>Condex ' + v.v + (v.latest ? ' <span class="new">Neu</span>' : '') + '</b><small>ZIP · ' + mb(v.file) + '</small></div>' + link;
+  const a = li.querySelector(".dl");
+  a.addEventListener("click", async function(e){
+    const span = a.querySelector("span");
+    if (!locked) {
+      a.classList.add("done"); span.textContent = "Geladen";
+      setTimeout(() => { a.classList.remove("done"); span.textContent = "Download"; }, 2600);
+      return;
+    }
+    e.preventDefault();
+    if (a.classList.contains("busy")) return;
+    a.classList.add("busy"); span.textContent = "Lädt …";
+    try {
+      const r = await fetch("downloads/alt/" + v.file + ".enc", {cache: "no-store"});
+      if (!r.ok) throw new Error("http " + r.status);
+      span.textContent = "Entschlüsselt …";
+      const plain = await decryptFile(await r.arrayBuffer(), OLDPW);
+      const url = URL.createObjectURL(new Blob([plain], {type: "application/zip"}));
+      const d = document.createElement("a"); d.href = url; d.download = v.file; document.body.appendChild(d); d.click(); d.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      a.classList.remove("busy"); a.classList.add("done"); span.textContent = "Geladen";
+    } catch (err) {
+      a.classList.remove("busy"); span.textContent = "Fehler";
+    }
+    setTimeout(() => { a.classList.remove("done"); span.textContent = "Download"; }, 2600);
+  });
+  return li;
+}
+
+function renderLatest(){
+  const ul = $("latest"); ul.innerHTML = "";
+  if (LATEST) ul.appendChild(row(LATEST, 0, false));
+}
+function renderOld(filter){
   const ul = $("versions"); ul.innerHTML = "";
   const f = (filter || "").trim().toLowerCase();
-  const items = VERSIONS.filter(v => !f || v.v.toLowerCase().includes(f));
+  const items = OLD.filter(v => !f || v.v.toLowerCase().includes(f));
   if (!items.length) { ul.innerHTML = '<li class="none" style="opacity:1;border:none;background:none">Keine Version gefunden.</li>'; return; }
-  items.forEach((v, i) => {
-    const li = document.createElement("li");
-    if (v.latest) li.className = "latest";
-    li.style.animationDelay = (i * 0.04) + "s";
-    li.innerHTML = '<div class="ico">' + ICON_FILE + '</div>' +
-      '<div class="meta"><b>Condex ' + v.v + (v.latest ? ' <span class="new">Neu</span>' : '') + '</b><small>ZIP · ' + mb(v.file) + '</small></div>' +
-      '<a class="dl" href="downloads/' + v.file + '" download>' + ICON_DL + '<span>Download</span></a>';
-    li.querySelector(".dl").addEventListener("click", function(){
-      const a = this; a.classList.add("done"); a.querySelector("span").textContent = "Geladen";
-      setTimeout(() => { a.classList.remove("done"); a.querySelector("span").textContent = "Download"; }, 2600);
-    });
-    ul.appendChild(li);
-  });
+  items.forEach((v, i) => ul.appendChild(row(v, i, true)));
 }
+const renderList = renderOld;
+
+$("oldform").addEventListener("submit", async e => {
+  e.preventDefault();
+  const pw = $("oldpw").value;
+  $("oldmsg").textContent = "";
+  try {
+    const r = await fetch("downloads/alt/pruefung.enc", {cache: "no-store"});
+    const text = new TextDecoder().decode(await decryptFile(await r.arrayBuffer(), pw));
+    if (text !== "Condex") throw new Error("falsch");
+  } catch (err) {
+    void $("oldmsg").offsetWidth;
+    $("oldmsg").textContent = "Falsches Passwort.";
+    return;
+  }
+  OLDPW = pw; $("oldpw").value = "";
+  $("count").textContent = OLD.length;
+  $("oldlock").hidden = true; $("oldbox").hidden = false;
+  renderOld("");
+});
+
 function enter(email){
   $("who").textContent = email;
   $("av").textContent = (email[0] || "?").toUpperCase();
-  $("count").textContent = VERSIONS.length + " Versionen";
-  $("q").value = "";
-  renderList("");
+  OLDPW = null; $("oldlock").hidden = false; $("oldbox").hidden = true; $("oldmsg").textContent = "";
+  renderLatest();
   show("list");
 }
 $("q").addEventListener("input", e => renderList(e.target.value));
