@@ -1,7 +1,7 @@
 {
- "version": "1.7.12",
- "file": "downloads/Condex-1.7.12.zip",
- "sha256": "71b3e382de0ecd14184958455a65df184220298f32f47963abd230f2417beba0",
- "size": 2397368,
- "notes": "Nur noch die exe: neuer Deinstallieren-Knopf in den Einstellungen, start.bat und Selbstloeschung entfernt."
+ "version": "1.7.13",
+ "file": "downloads/Condex-1.7.13.zip",
+ "sha256": "e1627a50924373879930cd7151adf02c34d3bdf24ec22d2452ef8a270edb2239",
+ "size": 2397376,
+ "notes": "Setup-Assistent ohne Hell/Dunkel-Auswahl (Design von Windows)."
 }
