@@ -1,7 +1,7 @@
 {
- "version": "1.7.6",
- "file": "downloads/Condex-1.7.6.zip",
- "sha256": "d7bbd32db07b3dff89e23d3591d94c0a49280189b1bd64045548afc4baff2e33",
- "size": 2408095,
- "notes": "Setup-Assistent"
+ "version": "1.7.7",
+ "file": "downloads/Condex-1.7.7.zip",
+ "sha256": "7124ffdf67f799a4371538f4ea31ff14ca3c70643140cf2686414bc684e815dd",
+ "size": 2409843,
+ "notes": "Update-Fenster mit Fortschritt, automatischer Neustart ohne Passwort."
 }
