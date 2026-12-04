@@ -1,7 +1,7 @@
 {
- "version": "1.7.11",
- "file": "downloads/Condex-1.7.11.zip",
- "sha256": "3f8190f34312a88ada7adc6efdaf840cb464011632cd40869907786bd51035bd",
- "size": 2414065,
- "notes": "Der Setup-Assistent startet nach jedem build.bat."
+ "version": "1.7.12",
+ "file": "downloads/Condex-1.7.12.zip",
+ "sha256": "71b3e382de0ecd14184958455a65df184220298f32f47963abd230f2417beba0",
+ "size": 2397368,
+ "notes": "Nur noch die exe: neuer Deinstallieren-Knopf in den Einstellungen, start.bat und Selbstloeschung entfernt."
 }
