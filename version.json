@@ -1,7 +1,7 @@
 {
- "version": "1.7.14",
- "file": "downloads/Condex-1.7.14.zip",
- "sha256": "f2c3c9a9f7c03e3bc6471e5f0bc76ecc7b68662161ad4513ff410962772984e0",
- "size": 2397305,
- "notes": "Setup-Assistent: Design nur noch Hell oder Dunkel."
+ "version": "1.7.15",
+ "file": "downloads/Condex-1.7.15.zip",
+ "sha256": "84fd26d1f8ae4511027300e79802d24e0bc9797a1bdaaeab574538b73a37e099",
+ "size": 2398614,
+ "notes": "Blaue Titelleiste, Symbol statt Feder, Verknuepfungen werden automatisch repariert."
 }
