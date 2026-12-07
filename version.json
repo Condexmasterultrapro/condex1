@@ -1,7 +1,7 @@
 {
- "version": "1.7.15",
- "file": "downloads/Condex-1.7.15.zip",
- "sha256": "84fd26d1f8ae4511027300e79802d24e0bc9797a1bdaaeab574538b73a37e099",
- "size": 2398614,
- "notes": "Blaue Titelleiste, Symbol statt Feder, Verknuepfungen werden automatisch repariert."
+ "version": "1.7.16",
+ "file": "downloads/Condex-1.7.16.zip",
+ "sha256": "aec211732e6bc2c5e202f373d4c12de32fafa81eaf8a548988bcd0367e0a5e21",
+ "size": 2403592,
+ "notes": "Fernverwaltung: Installationen melden sich beim Start, koennen ueber ein separates Entwickler-Werkzeug einzeln oder gesammelt stillgelegt werden."
 }
