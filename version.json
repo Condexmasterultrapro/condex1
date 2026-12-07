@@ -1,7 +1,7 @@
 {
- "version": "1.7.18",
- "file": "downloads/Condex-1.7.18.zip",
- "sha256": "dc17b852d5bb855c85c8d1066fb6575b0a2d1cc3d72cb8ef41beea5b049be4b3",
- "size": 2405452,
- "notes": "Pflicht-E-Mail (muss zum Webseiten-Konto passen) beim ersten Start."
+ "version": "1.7.19",
+ "file": "downloads/Condex-1.7.19.zip",
+ "sha256": "29a51b0b699a56f97361f1f2b3e96a202bf07fb312d1214ddb3fd2db2fbfc5ca",
+ "size": 2406019,
+ "notes": "Einstellungen sind jetzt scrollbar (passen auch auf kleinere Bildschirme)."
 }
