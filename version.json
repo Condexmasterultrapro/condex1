@@ -1,7 +1,7 @@
 {
- "version": "1.7.16",
- "file": "downloads/Condex-1.7.16.zip",
- "sha256": "aec211732e6bc2c5e202f373d4c12de32fafa81eaf8a548988bcd0367e0a5e21",
- "size": 2403592,
- "notes": "Fernverwaltung: Installationen melden sich beim Start, koennen ueber ein separates Entwickler-Werkzeug einzeln oder gesammelt stillgelegt werden."
+ "version": "1.7.17",
+ "file": "downloads/Condex-1.7.17.zip",
+ "sha256": "5bf26d357f174e6d768086b0fc54bd7f6a2026d8bc177e030a2f587ccf182370",
+ "size": 2403619,
+ "notes": "Kein Popup mehr nach einem Update."
 }
