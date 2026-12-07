@@ -1,7 +1,7 @@
 {
- "version": "1.7.19",
- "file": "downloads/Condex-1.7.19.zip",
- "sha256": "29a51b0b699a56f97361f1f2b3e96a202bf07fb312d1214ddb3fd2db2fbfc5ca",
- "size": 2406019,
- "notes": "Einstellungen sind jetzt scrollbar (passen auch auf kleinere Bildschirme)."
+ "version": "1.7.20",
+ "file": "downloads/Condex-1.7.20.zip",
+ "sha256": "302aef38edf25bc5529b50e6ca0e1319896d1e8ad60a201b47e04e0168b1ff39",
+ "size": 2407726,
+ "notes": "Updates werden jetzt auch automatisch im Hintergrund installiert, ohne Condex zu oeffnen (Windows-Aufgabenplanung)."
 }
