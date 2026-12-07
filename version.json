@@ -1,7 +1,7 @@
 {
- "version": "1.7.17",
- "file": "downloads/Condex-1.7.17.zip",
- "sha256": "5bf26d357f174e6d768086b0fc54bd7f6a2026d8bc177e030a2f587ccf182370",
- "size": 2403619,
- "notes": "Kein Popup mehr nach einem Update."
+ "version": "1.7.18",
+ "file": "downloads/Condex-1.7.18.zip",
+ "sha256": "dc17b852d5bb855c85c8d1066fb6575b0a2d1cc3d72cb8ef41beea5b049be4b3",
+ "size": 2405452,
+ "notes": "Pflicht-E-Mail (muss zum Webseiten-Konto passen) beim ersten Start."
 }
