@@ -1,7 +1,7 @@
 {
- "version": "1.7.22",
- "file": "downloads/Condex-1.7.22.zip",
- "sha256": "c5cb088d0f4ea93364abd68bdf4e477280a8efcc1818e38e2aaac3356fc291ab",
- "size": 2400849,
- "notes": "Einstellungen sind jetzt ein Reiter im Hauptfenster statt ein eigenes Fenster."
+ "version": "1.7.23",
+ "file": "downloads/Condex-1.7.23.zip",
+ "sha256": "5c49e306d6fffddc5c575e7677519d44d7f13f68cf3ffcbba7830ab12d46dfae",
+ "size": 2401439,
+ "notes": "Hintergrund-Updates pruefen jetzt alle 20 Minuten statt alle 3 Stunden."
 }
