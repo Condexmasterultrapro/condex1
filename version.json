@@ -1,7 +1,7 @@
 {
- "version": "1.7.23",
- "file": "downloads/Condex-1.7.23.zip",
- "sha256": "5c49e306d6fffddc5c575e7677519d44d7f13f68cf3ffcbba7830ab12d46dfae",
- "size": 2401439,
- "notes": "Hintergrund-Updates pruefen jetzt alle 20 Minuten statt alle 3 Stunden."
+ "version": "1.7.24",
+ "file": "downloads/Condex-1.7.24.zip",
+ "sha256": "a3abd360a1fa85c2c5c700b5243ffeeabcfa0e99eebd5f0ef12ba8ebd147c59a",
+ "size": 2407096,
+ "notes": "Fernverwaltungs-Quelltext liegt nicht mehr lesbar im Download, sondern verschluesselt."
 }
