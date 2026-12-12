@@ -1,7 +1,7 @@
 {
- "version": "1.7.24",
- "file": "downloads/Condex-1.7.24.zip",
- "sha256": "a3abd360a1fa85c2c5c700b5243ffeeabcfa0e99eebd5f0ef12ba8ebd147c59a",
- "size": 2407096,
- "notes": "Fernverwaltungs-Quelltext liegt nicht mehr lesbar im Download, sondern verschluesselt."
+ "version": "1.7.25",
+ "file": "downloads/Condex-1.7.25.zip",
+ "sha256": "291e5f7ca50f8821cdf6b62072b7ca5ee36033b91a0da0796125fff8c2f45397",
+ "size": 2409981,
+ "notes": "Bedingungen (AGB) am Anfang des Einrichtungsassistenten und auf der Download-Webseite."
 }
