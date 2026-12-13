@@ -1,7 +1,7 @@
 {
- "version": "1.7.25",
- "file": "downloads/Condex-1.7.25.zip",
- "sha256": "291e5f7ca50f8821cdf6b62072b7ca5ee36033b91a0da0796125fff8c2f45397",
- "size": 2409981,
- "notes": "Bedingungen (AGB) am Anfang des Einrichtungsassistenten und auf der Download-Webseite."
+ "version": "1.7.26",
+ "file": "downloads/Condex-1.7.26.zip",
+ "sha256": "059568ecbe4bb030a08ba32f22ea4a7a449505034e21cb4f3754cfb6e06362dc",
+ "size": 2427120,
+ "notes": "Neuer Reiter «Personen»: Gesichtserkennung wie bei Fotos-Apps auf dem Handy (scannt alle Bilder, gruppiert Gesichter, selbst benennen). Rein zusaetzlich - Filter/Seitenleiste unveraendert."
 }
