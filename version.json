@@ -1,7 +1,7 @@
 {
- "version": "1.7.27",
- "file": "downloads/Condex-1.7.27.zip",
- "sha256": "14f980edf01c2456c0828b658d60b97a5c2d27e67b5db531ec235075bf6ba5c7",
- "size": 2428954,
- "notes": "Personen-Reiter schoener gestaltet: Karten-Layout wie bei der Dateisuche, Fotos einer Person klappen direkt darunter auf (kein eigenes Fenster mehr), rechts eine Vorschau-Karte."
+ "version": "1.7.28",
+ "file": "downloads/Condex-1.7.28.zip",
+ "sha256": "1c949c762af49e838906957c096bc09e70db063c67c31becb564980d6c16f72b",
+ "size": 2430113,
+ "notes": "Fortschrittsleiste oben rechts zeigt jetzt auch beim Personen-Scan den Fortschritt. Fix-Versuch fuer den Filter-Knopf (Seitenleiste liess sich nicht zuverlaessig ein-/ausblenden)."
 }
