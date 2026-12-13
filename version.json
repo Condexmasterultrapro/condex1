@@ -1,7 +1,7 @@
 {
- "version": "1.7.26",
- "file": "downloads/Condex-1.7.26.zip",
- "sha256": "059568ecbe4bb030a08ba32f22ea4a7a449505034e21cb4f3754cfb6e06362dc",
- "size": 2427120,
- "notes": "Neuer Reiter «Personen»: Gesichtserkennung wie bei Fotos-Apps auf dem Handy (scannt alle Bilder, gruppiert Gesichter, selbst benennen). Rein zusaetzlich - Filter/Seitenleiste unveraendert."
+ "version": "1.7.27",
+ "file": "downloads/Condex-1.7.27.zip",
+ "sha256": "14f980edf01c2456c0828b658d60b97a5c2d27e67b5db531ec235075bf6ba5c7",
+ "size": 2428954,
+ "notes": "Personen-Reiter schoener gestaltet: Karten-Layout wie bei der Dateisuche, Fotos einer Person klappen direkt darunter auf (kein eigenes Fenster mehr), rechts eine Vorschau-Karte."
 }
