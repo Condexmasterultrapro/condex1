@@ -1,7 +1,7 @@
 {
- "version": "1.7.28",
- "file": "downloads/Condex-1.7.28.zip",
- "sha256": "1c949c762af49e838906957c096bc09e70db063c67c31becb564980d6c16f72b",
- "size": 2430113,
- "notes": "Fortschrittsleiste oben rechts zeigt jetzt auch beim Personen-Scan den Fortschritt. Fix-Versuch fuer den Filter-Knopf (Seitenleiste liess sich nicht zuverlaessig ein-/ausblenden)."
+ "version": "1.7.29",
+ "file": "downloads/Condex-1.7.29.zip",
+ "sha256": "1d488e6bfa7279f51c479694683f820c45762b6bb4d9262579d0b67e7c8c796c",
+ "size": 2430766,
+ "notes": "Echter Fix fuer den Filter-Knopf: grid_configure() hat die gerade versteckte Seitenleiste in tkinter sofort wieder eingeblendet. Jetzt wird sie nur noch angefasst, wenn sie sichtbar sein soll."
 }
