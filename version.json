@@ -1,7 +1,7 @@
 {
- "version": "1.7.31",
- "file": "downloads/Condex-1.7.31.zip",
- "sha256": "4a617cae3e9caee685ad6d5e0af4ad80d6c0f94e7226635964d7c560696c30a8",
- "size": 2434923,
- "notes": "Personen-Scan: eigene Filterzeile fuer den Suchort (gleiche Orte wie bei der normalen Suche, eigener Ordner waehlbar) und Wiederverwendung der gemeinsamen gesperrten Orte / Systemordner-Einstellung."
+ "version": "1.7.32",
+ "file": "downloads/Condex-1.7.32.zip",
+ "sha256": "bf6daddffb38213340db2c1a50a1331a4727c7a585e6b0945fa4561848821af2",
+ "size": 2436211,
+ "notes": "Animationen gegen das Ruckeln: zeitbasierte statt schrittbasierte Animation (holt verspaetete Frames auf, statt sie zu stauen), jeder Frame zeichnet sofort neu."
 }
