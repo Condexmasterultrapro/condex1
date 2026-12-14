@@ -1,7 +1,7 @@
 {
- "version": "1.7.32",
- "file": "downloads/Condex-1.7.32.zip",
- "sha256": "bf6daddffb38213340db2c1a50a1331a4727c7a585e6b0945fa4561848821af2",
- "size": 2436211,
- "notes": "Animationen gegen das Ruckeln: zeitbasierte statt schrittbasierte Animation (holt verspaetete Frames auf, statt sie zu stauen), jeder Frame zeichnet sofort neu."
+ "version": "1.7.33",
+ "file": "downloads/Condex-1.7.33.zip",
+ "sha256": "9bea3b52851e30100afe06783950dfe615608dadacede4c1eec9462efab87eeb",
+ "size": 2439239,
+ "notes": "Filter/Vorschau-Animation blendet jetzt als lose ueberlagerte Karte statt das Raster bei jedem Bild neu zu berechnen; neuer, dickerer, rundlicher, selbst gezeichneter Fortschrittsbalken mit mehr Animation."
 }
