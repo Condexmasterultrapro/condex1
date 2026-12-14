@@ -1,7 +1,7 @@
 {
- "version": "1.7.30",
- "file": "downloads/Condex-1.7.30.zip",
- "sha256": "c68b6f677c3eea7295e0f18f1720c24270ca7d85d1ecdf8fccb6fdfc3fcd9b5a",
- "size": 2433260,
- "notes": "Sanfte Animationen: Filter/Vorschau faehrt ein/aus, Einstellungen/Personen rutschen beim Oeffnen rein, Personen-Fotoliste klappt sanft auf, Fortschrittsbalken gleitet, neue Treffer blitzen kurz auf."
+ "version": "1.7.31",
+ "file": "downloads/Condex-1.7.31.zip",
+ "sha256": "4a617cae3e9caee685ad6d5e0af4ad80d6c0f94e7226635964d7c560696c30a8",
+ "size": 2434923,
+ "notes": "Personen-Scan: eigene Filterzeile fuer den Suchort (gleiche Orte wie bei der normalen Suche, eigener Ordner waehlbar) und Wiederverwendung der gemeinsamen gesperrten Orte / Systemordner-Einstellung."
 }
