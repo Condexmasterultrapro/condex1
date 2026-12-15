@@ -1,7 +1,7 @@
 {
- "version": "1.7.33",
- "file": "downloads/Condex-1.7.33.zip",
- "sha256": "9bea3b52851e30100afe06783950dfe615608dadacede4c1eec9462efab87eeb",
- "size": 2439239,
- "notes": "Filter/Vorschau-Animation blendet jetzt als lose ueberlagerte Karte statt das Raster bei jedem Bild neu zu berechnen; neuer, dickerer, rundlicher, selbst gezeichneter Fortschrittsbalken mit mehr Animation."
+ "version": "1.7.34",
+ "file": "downloads/Condex-1.7.34.zip",
+ "sha256": "44e9369bef88388ce805484a6d3b911df346a01b7dd7f20a40e390c734b4d87d",
+ "size": 2439114,
+ "notes": "Ruecknahme der 1.7.33-Vorschau-Animation (verschob die Scrollleiste der Trefferliste sichtbar falsch). Filter/Vorschau animieren wieder wie in 1.7.32; der neue runde Fortschrittsbalken bleibt."
 }
