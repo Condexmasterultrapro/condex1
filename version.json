@@ -1,7 +1,7 @@
 {
- "version": "1.7.34",
- "file": "downloads/Condex-1.7.34.zip",
- "sha256": "44e9369bef88388ce805484a6d3b911df346a01b7dd7f20a40e390c734b4d87d",
- "size": 2439114,
- "notes": "Ruecknahme der 1.7.33-Vorschau-Animation (verschob die Scrollleiste der Trefferliste sichtbar falsch). Filter/Vorschau animieren wieder wie in 1.7.32; der neue runde Fortschrittsbalken bleibt."
+ "version": "1.7.35",
+ "file": "downloads/Condex-1.7.35.zip",
+ "sha256": "c084bcaeb07aa2e770bd35dfed18a406bd5330c0c0079ffb470d38da6bf199da",
+ "size": 2440678,
+ "notes": "Wichtiger Fix: Bildsuche (KI) liess Condex haengen, weil jede Fortschritts-Nachricht pro Bild eine eigene Balken-Animation samt sofortigem Neuzeichnen ausloeste. Jetzt pro Durchlauf nur noch eine Bewegung mit dem neuesten Wert, erzwungenes update_idletasks() pro Bild entfernt."
 }
