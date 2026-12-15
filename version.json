@@ -1,7 +1,7 @@
 {
- "version": "1.7.35",
- "file": "downloads/Condex-1.7.35.zip",
- "sha256": "c084bcaeb07aa2e770bd35dfed18a406bd5330c0c0079ffb470d38da6bf199da",
- "size": 2440678,
- "notes": "Wichtiger Fix: Bildsuche (KI) liess Condex haengen, weil jede Fortschritts-Nachricht pro Bild eine eigene Balken-Animation samt sofortigem Neuzeichnen ausloeste. Jetzt pro Durchlauf nur noch eine Bewegung mit dem neuesten Wert, erzwungenes update_idletasks() pro Bild entfernt."
+ "version": "1.7.36",
+ "file": "downloads/Condex-1.7.36.zip",
+ "sha256": "1b4e5dc5502eb4a2ecdc588e6b85c38ba8c85300c29817e2fe676baaf827fa84",
+ "size": 2441568,
+ "notes": "Wichtiger Fix: animate() rief am Ende versehentlich eine nicht mehr existierende Funktion step() auf (Ueberbleibsel vor 1.7.32) und loeste bei JEDER Animation einen NameError aus. Zeile entfernt, animate() diesmal auch wirklich isoliert lauffaehig getestet."
 }
