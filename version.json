@@ -1,7 +1,7 @@
 {
- "version": "1.7.38",
- "file": "downloads/Condex-1.7.38.zip",
- "sha256": "5258256fa1bde8d00e97e64d085deaf6cf1aed20ac1b520e64e5b46cfa8ba6ae",
- "size": 2432982,
- "notes": "OneDrive-Suche: Inhalts- und KI-Bildsuche funktionieren jetzt auch bei Cloud-Dateien (\"nur online\") - Condex laesst Windows die Datei kurz herunterladen, prueft sie, und versucht danach ueber die Windows Cloud Filter API, sie wieder freizugeben, damit kein dauerhafter Speicherplatz verbraucht wird. Kein Microsoft-Konto noetig."
+ "version": "1.7.39",
+ "file": "downloads/Condex-1.7.39.zip",
+ "sha256": "10a8ad1eef58685781be1ec612d85a484c086e5ae5fc4dbe42635abc2e50c090",
+ "size": 2432944,
+ "notes": "Fotos-Dropdown bei Personen: klappt jetzt sofort auf/zu statt animiert (gleicher Fehler wie bei der Seitenleiste in 1.7.33/1.7.34), dadurch kein Durcheinander mit dem Scrollbereich mehr und nie mehr zwei Foto-Kaestchen gleichzeitig offen."
 }
