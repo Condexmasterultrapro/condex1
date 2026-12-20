@@ -1,7 +1,7 @@
 {
- "version": "1.7.37",
- "file": "downloads/Condex-1.7.37.zip",
- "sha256": "61ff6a14c3fea1653c48b5f086a9d38ad3eecb004a9c1c1edd31743169fb2e12",
- "size": 2443098,
- "notes": "Sicherheitsnetz: _poll() und _poll_scan() planen sich jetzt immer in einem finally neu ein, damit ein unerwarteter Fehler die Suche bzw. den Personen-Scan nie mehr stillschweigend haengen lassen kann (erklaert vermutlich die gemeldeten Haenger mitten in der Suche)."
+ "version": "1.7.38",
+ "file": "downloads/Condex-1.7.38.zip",
+ "sha256": "5258256fa1bde8d00e97e64d085deaf6cf1aed20ac1b520e64e5b46cfa8ba6ae",
+ "size": 2432982,
+ "notes": "OneDrive-Suche: Inhalts- und KI-Bildsuche funktionieren jetzt auch bei Cloud-Dateien (\"nur online\") - Condex laesst Windows die Datei kurz herunterladen, prueft sie, und versucht danach ueber die Windows Cloud Filter API, sie wieder freizugeben, damit kein dauerhafter Speicherplatz verbraucht wird. Kein Microsoft-Konto noetig."
 }
