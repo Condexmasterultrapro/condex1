@@ -1,7 +1,7 @@
 {
- "version": "1.7.39",
- "file": "downloads/Condex-1.7.39.zip",
- "sha256": "10a8ad1eef58685781be1ec612d85a484c086e5ae5fc4dbe42635abc2e50c090",
- "size": 2432944,
- "notes": "Fotos-Dropdown bei Personen: klappt jetzt sofort auf/zu statt animiert (gleicher Fehler wie bei der Seitenleiste in 1.7.33/1.7.34), dadurch kein Durcheinander mit dem Scrollbereich mehr und nie mehr zwei Foto-Kaestchen gleichzeitig offen."
+ "version": "1.7.40",
+ "file": "downloads/Condex-1.7.40.zip",
+ "sha256": "6ead773ff851fce191828754702015bb7ec9068c0eac2fe0c84c374e4228e0bb",
+ "size": 2441092,
+ "notes": "Neu: eigene Kategorien (z. B. Auto) mit Suchbegriffen und wahlweise KI-Bilderkennung; Scan ueber ganzen PC oder gewaehlte Ordner ohne gesperrte Orte."
 }
