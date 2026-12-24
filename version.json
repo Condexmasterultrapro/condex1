@@ -1,7 +1,7 @@
 {
- "version": "1.7.42",
- "file": "downloads/Condex-1.7.42.zip",
- "sha256": "3b2ed8d4e785fb66171830a254ad0d05356ca0d6636ac52810b78b37398df8e7",
- "size": 2446678,
- "notes": "Kategorien als Ordner ablegen: Treffer werden an einen Ort der Wahl kopiert. Vorlage Rechnungen & Finanzen, Komma = oder."
+ "version": "1.7.43",
+ "file": "downloads/Condex-1.7.43.zip",
+ "sha256": "4c9459baba3b3cbced767fe2b0d75be759352a43563af20d7c2ed97d1f95bf17",
+ "size": 2448963,
+ "notes": "Neu: Duplikate finden (gleicher Inhalt, Name egal). Es wird nichts geloescht."
 }
