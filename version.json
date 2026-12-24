@@ -1,7 +1,7 @@
 {
- "version": "1.7.44",
- "file": "downloads/Condex-1.7.44.zip",
- "sha256": "d8b5b428316fd1cbebc9cfec6e339b5697949d85f207927b6c23e6be92b8c2fd",
- "size": 2462963,
- "notes": "Neu: Suchort «Nur OneDrive»."
+ "version": "1.7.45",
+ "file": "downloads/Condex-1.7.45.zip",
+ "sha256": "774796e0ee299f516e1962174e5afda246d18768cfa30baa72b853d0cf6c43d0",
+ "size": 2464530,
+ "notes": "Neu: Beim Löschen einer Kategorie kann der erstellte Ordner mit in den Papierkorb."
 }
