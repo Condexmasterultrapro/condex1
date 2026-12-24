@@ -1,7 +1,7 @@
 {
- "version": "1.7.43",
- "file": "downloads/Condex-1.7.43.zip",
- "sha256": "4c9459baba3b3cbced767fe2b0d75be759352a43563af20d7c2ed97d1f95bf17",
- "size": 2448963,
- "notes": "Neu: Duplikate finden (gleicher Inhalt, Name egal). Es wird nichts geloescht."
+ "version": "1.7.44",
+ "file": "downloads/Condex-1.7.44.zip",
+ "sha256": "d8b5b428316fd1cbebc9cfec6e339b5697949d85f207927b6c23e6be92b8c2fd",
+ "size": 2462963,
+ "notes": "Neu: Suchort «Nur OneDrive»."
 }
