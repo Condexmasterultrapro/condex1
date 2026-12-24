@@ -1,7 +1,7 @@
 {
- "version": "1.7.40",
- "file": "downloads/Condex-1.7.40.zip",
- "sha256": "6ead773ff851fce191828754702015bb7ec9068c0eac2fe0c84c374e4228e0bb",
- "size": 2441092,
- "notes": "Neu: eigene Kategorien (z. B. Auto) mit Suchbegriffen und wahlweise KI-Bilderkennung; Scan ueber ganzen PC oder gewaehlte Ordner ohne gesperrte Orte."
+ "version": "1.7.41",
+ "file": "downloads/Condex-1.7.41.zip",
+ "sha256": "5436b4ddb08c4648ec7b57b27da3dbd341aa8a72a388654a403644163cf181eb",
+ "size": 2442666,
+ "notes": "Kategorien koennen jetzt auch nur nach Dateityp angelegt werden (Liste oder eigene Endungen)."
 }
