@@ -1,7 +1,7 @@
 {
- "version": "1.7.46",
- "file": "downloads/Condex-1.7.46.zip",
- "sha256": "89bac07582da51b743ab7599ffe2bf854724b0a52a553fc884f32ccb5013f783",
- "size": 2469314,
- "notes": "Viele Fehler behoben, u. a. vertauschtes Häkchen «Systemordner» in Personen/Kategorien."
+ "version": "1.7.47",
+ "file": "downloads/Condex-1.7.47.zip",
+ "sha256": "4b1c4dde2d6cadb81aae1a5b1d6b44542f3f51f40b651bffed898b6dd5244ed0",
+ "size": 2470001,
+ "notes": "Ohne Windows-Titelleiste; dunkleres Dunkel-Design."
 }
