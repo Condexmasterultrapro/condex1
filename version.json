@@ -1,7 +1,7 @@
 {
- "version": "1.7.50",
- "file": "downloads/Condex-1.7.50.zip",
- "sha256": "02f21b57d88993b15ef985e66fe9f5a4b1fe9ae407442b57bc3d3c3acfb202bc",
- "size": 2474822,
- "notes": "Behoben: Einstellungen liessen sich nicht öffnen."
+ "version": "1.7.51",
+ "file": "downloads/Condex-1.7.51.zip",
+ "sha256": "35848b9a4879b0293fdb538ef0042b4848cba498c3592106b7d4d7dfc6513276",
+ "size": 2475227,
+ "notes": "Personen: Knopf «Alle löschen»."
 }
