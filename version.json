@@ -1,7 +1,7 @@
 {
- "version": "1.7.48",
- "file": "downloads/Condex-1.7.48.zip",
- "sha256": "e8e7671c666dc78a6af909b26fefd7ca6427dbd8f540c8a9b8f49db50b163e56",
- "size": 2471917,
- "notes": "Komfort: Suchverlauf, Tastenkürzel, Filter werden gemerkt."
+ "version": "1.7.49",
+ "file": "downloads/Condex-1.7.49.zip",
+ "sha256": "686922d87625dddfbcad6e4bc39cc3f1ed792f8adfd52ff4723a20930e5f58f2",
+ "size": 2474757,
+ "notes": "Ohne Titelleiste, aber verschiebbar, minimierbar und teilbar."
 }
