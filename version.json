@@ -1,7 +1,7 @@
 {
- "version": "1.7.49",
- "file": "downloads/Condex-1.7.49.zip",
- "sha256": "686922d87625dddfbcad6e4bc39cc3f1ed792f8adfd52ff4723a20930e5f58f2",
- "size": 2474757,
- "notes": "Ohne Titelleiste, aber verschiebbar, minimierbar und teilbar."
+ "version": "1.7.50",
+ "file": "downloads/Condex-1.7.50.zip",
+ "sha256": "02f21b57d88993b15ef985e66fe9f5a4b1fe9ae407442b57bc3d3c3acfb202bc",
+ "size": 2474822,
+ "notes": "Behoben: Einstellungen liessen sich nicht öffnen."
 }
