@@ -1,7 +1,7 @@
 {
- "version": "1.7.51",
- "file": "downloads/Condex-1.7.51.zip",
- "sha256": "35848b9a4879b0293fdb538ef0042b4848cba498c3592106b7d4d7dfc6513276",
- "size": 2475227,
- "notes": "Personen: Knopf «Alle löschen»."
+ "version": "1.7.52",
+ "file": "downloads/Condex-1.7.52.zip",
+ "sha256": "c3eaf620567e0482d1470f2e204cbf0240c9968edfd38c505923f5e0fb547ebd",
+ "size": 2476564,
+ "notes": "Neu: Ähnliche Bilder suchen (Bild zu Bild)."
 }
