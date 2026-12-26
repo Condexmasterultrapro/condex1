@@ -1,7 +1,7 @@
 {
- "version": "1.7.53",
- "file": "downloads/Condex-1.7.53.zip",
- "sha256": "c9eb3ee790e60fd0c4b7d9f17dee0840ce1a9805786d747e2c8562a9527533d8",
- "size": 2475390,
- "notes": "Neu: OneDrive wird nur noch durchsucht, wenn es in den Einstellungen angehakt ist."
+ "version": "1.7.54",
+ "file": "downloads/Condex-1.7.54.zip",
+ "sha256": "d40361556a73fe47e7ae386bfc126624e47042892804f704f37010fd40ed6dd4",
+ "size": 2479113,
+ "notes": "Neues Aussehen: Symbole, Dateityp-Kacheln, neue Farben."
 }
