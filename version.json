@@ -1,7 +1,7 @@
 {
- "version": "1.7.54",
- "file": "downloads/Condex-1.7.54.zip",
- "sha256": "d40361556a73fe47e7ae386bfc126624e47042892804f704f37010fd40ed6dd4",
- "size": 2479113,
- "notes": "Neues Aussehen: Symbole, Dateityp-Kacheln, neue Farben."
+ "version": "1.7.55",
+ "file": "downloads/Condex-1.7.55.zip",
+ "sha256": "252c13d0095d84263dd2799a787f82d791066abc5be6ff097cd1930d18240ad0",
+ "size": 2479233,
+ "notes": "Behoben: Pfeil-Symbol bei «Zurücksetzen»."
 }
