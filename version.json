@@ -1,7 +1,7 @@
 {
- "version": "1.7.56",
- "file": "downloads/Condex-1.7.56.zip",
- "sha256": "f9eda2f6ff3fed45426fa06ebc32497bf40a8f72e9ce1addf7add352e5728394",
- "size": 2480814,
- "notes": "Duplikate als aufklappbare Gruppen mit Anzahl und Speicherort."
+ "version": "1.7.57",
+ "file": "downloads/Condex-1.7.57.zip",
+ "sha256": "0194945340e37c4cd7ce53e102ed4add72b62935fe20b9f7b9573590122acd75",
+ "size": 2481332,
+ "notes": "«Abbrechen» reagiert sofort."
 }
