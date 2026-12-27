@@ -1,7 +1,7 @@
 {
- "version": "1.7.57",
- "file": "downloads/Condex-1.7.57.zip",
- "sha256": "0194945340e37c4cd7ce53e102ed4add72b62935fe20b9f7b9573590122acd75",
- "size": 2481332,
- "notes": "«Abbrechen» reagiert sofort."
+ "version": "1.7.58",
+ "file": "downloads/Condex-1.7.58.zip",
+ "sha256": "c4a05ab29e0a108485c5af9dae90fac63f57e98cfca6f917f9842e9c19e5b80f",
+ "size": 2483947,
+ "notes": "Echte Windows-Dateisymbole in der Trefferliste."
 }
