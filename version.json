@@ -1,7 +1,7 @@
 {
- "version": "1.7.55",
- "file": "downloads/Condex-1.7.55.zip",
- "sha256": "252c13d0095d84263dd2799a787f82d791066abc5be6ff097cd1930d18240ad0",
- "size": 2479233,
- "notes": "Behoben: Pfeil-Symbol bei «Zurücksetzen»."
+ "version": "1.7.56",
+ "file": "downloads/Condex-1.7.56.zip",
+ "sha256": "f9eda2f6ff3fed45426fa06ebc32497bf40a8f72e9ce1addf7add352e5728394",
+ "size": 2480814,
+ "notes": "Duplikate als aufklappbare Gruppen mit Anzahl und Speicherort."
 }
