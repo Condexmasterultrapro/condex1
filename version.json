@@ -1,7 +1,7 @@
 {
- "version": "1.7.61",
- "file": "downloads/Condex-1.7.61.zip",
- "sha256": "fcff2d90eb95a070336a8e9b77c2b6e57e90709dadfa6834e79f374b357604ce",
- "size": 2494885,
- "notes": "Filter und Vorschau gleiten wieder, ohne Ruckeln."
+ "version": "1.7.62",
+ "file": "downloads/Condex-1.7.62.zip",
+ "sha256": "36feb062b69461e7f1a85318f9be5ab8941fdba7f962c6b5fb1f60277f136163",
+ "size": 2498377,
+ "notes": "Popup-Fenster im Condex-Design, hell oder dunkel."
 }
