@@ -1,7 +1,7 @@
 {
- "version": "1.7.60",
- "file": "downloads/Condex-1.7.60.zip",
- "sha256": "94094fe8411755667c846807efa7ea34cc79f570583bab5aee37e23a9be1e6f6",
- "size": 2493572,
- "notes": "Filter und Vorschau schalten sofort um, ohne Ruckeln."
+ "version": "1.7.61",
+ "file": "downloads/Condex-1.7.61.zip",
+ "sha256": "fcff2d90eb95a070336a8e9b77c2b6e57e90709dadfa6834e79f374b357604ce",
+ "size": 2494885,
+ "notes": "Filter und Vorschau gleiten wieder, ohne Ruckeln."
 }
