@@ -1,7 +1,7 @@
 {
- "version": "1.7.62",
- "file": "downloads/Condex-1.7.62.zip",
- "sha256": "36feb062b69461e7f1a85318f9be5ab8941fdba7f962c6b5fb1f60277f136163",
- "size": 2498377,
- "notes": "Popup-Fenster im Condex-Design, hell oder dunkel."
+ "version": "1.7.63",
+ "file": "downloads/Condex-1.7.63.zip",
+ "sha256": "eeb40cd4e00df9245ca8ffbfbf60da4b41de5a4778f10c41b318450a17f261ab",
+ "size": 2500682,
+ "notes": "OneDrive: Suchen und Scans hängen nicht mehr endlos."
 }
