@@ -1,7 +1,7 @@
 {
- "version": "1.7.63",
- "file": "downloads/Condex-1.7.63.zip",
- "sha256": "eeb40cd4e00df9245ca8ffbfbf60da4b41de5a4778f10c41b318450a17f261ab",
- "size": 2500682,
- "notes": "OneDrive: Suchen und Scans hängen nicht mehr endlos."
+ "version": "1.7.64",
+ "file": "downloads/Condex-1.7.64.zip",
+ "sha256": "08faf9e4f6fe523fc0033e4e99f8ba3777826a0d2e58feb80e3cb48ae570d4b5",
+ "size": 2503001,
+ "notes": "Condex prüft vor dem Suchen, ob OneDrive verfügbar ist."
 }
