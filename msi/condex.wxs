@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Installiert Condex.exe fuer das angemeldete Benutzerkonto (ohne Administratorrechte). -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Condex" Manufacturer="Condex" Version="$(Version)" Scope="perUser" Language="1031" Codepage="1252"
+           UpgradeCode="7C1E4B52-9A3D-4F0B-8E21-6D5A2C9F4B17">
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="Es ist bereits eine neuere Version von Condex installiert." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+    <Icon Id="condex.ico" SourceFile="$(Assets)\condex.ico" />
+    <Property Id="ARPPRODUCTICON" Value="condex.ico" />
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="PROGRAMSDIR" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="Condex" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <Feature Id="Main">
+      <Component Directory="INSTALLFOLDER" Guid="B2F7A9D4-3C61-4E88-A5F0-1D9B7E6C8A23">
+        <File Id="CondexExe" Source="$(Dist)\Condex.exe" KeyPath="yes">
+          <Shortcut Id="StartMenu" Directory="ProgramMenuFolder" Name="Condex" WorkingDirectory="INSTALLFOLDER" Icon="condex.ico" />
+        </File>
+      </Component>
+      <!-- Daran erkennt Condex, dass es per MSI installiert ist und Updates als MSI holt. -->
+      <Component Directory="INSTALLFOLDER" Guid="4A8D2E91-7B35-4C02-9F6E-52C1A0B3D784">
+        <File Source="msi\msi-installation.txt" KeyPath="yes" />
+      </Component>
+    </Feature>
+  </Package>
+</Wix>

@@ -1,0 +1,1 @@
+Per MSI installiert. Updates kommen als MSI.
