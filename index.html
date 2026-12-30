@@ -237,22 +237,22 @@ a:hover{text-decoration:underline}
 
   <div id="dlArea" class="locked">
   <h2>Neueste Version</h2>
-  <p class="lead">Immer die aktuelle Version – hier herunterladen.</p>
+  <p class="lead">Das Installationsprogramm für die aktuelle Version.</p>
   <ul id="latest"></ul>
-  <p class="hint">MSI: doppelklicken und installieren (Windows fragt nach: «Weitere Informationen» → «Trotzdem ausführen»)<br>ZIP: entpacken und <b>build.bat</b> ausführen</p>
+  <p class="hint">MSI: doppelklicken und installieren (Windows fragt nach: «Weitere Informationen» → «Trotzdem ausführen»)</p>
 
   <div class="old">
-    <h2>Ältere Versionen</h2>
+    <h2>ZIP-Dateien</h2>
     <div id="oldlock">
-      <p class="lead">Ältere Versionen sind durch ein eigenes Passwort geschützt.</p>
+      <p class="lead">Alle ZIP-Dateien, auch die neueste, sind durch ein eigenes Passwort geschützt. Nach dem Download entpacken und <b>build.bat</b> ausführen.</p>
       <form id="oldform">
-        <input type="password" id="oldpw" autocomplete="off" placeholder="Passwort für ältere Versionen" aria-label="Passwort für ältere Versionen">
+        <input type="password" id="oldpw" autocomplete="off" placeholder="Passwort für ZIP-Dateien" aria-label="Passwort für ZIP-Dateien">
         <button type="submit" id="oldok">Freischalten</button>
       </form>
       <p id="oldmsg"></p>
     </div>
     <div id="oldbox" hidden>
-      <p class="lead"><span id="count"></span> ältere Versionen.</p>
+      <p class="lead"><span id="count"></span> Versionen als ZIP.</p>
       <input type="text" id="q" placeholder="Version suchen, z. B. 1.6" autocomplete="off" aria-label="Version suchen" style="padding-left:42px">
       <ul id="versions"></ul>
     </div>
@@ -465,7 +465,7 @@ const ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 function mb(file){ const b = SIZES[file]; return b ? (b / 1048576).toFixed(1).replace(".", ",") + " MB" : ""; }
 
 const LATEST = VERSIONS.find(v => v.latest) || VERSIONS[0];
-const OLD = VERSIONS.filter(v => v !== LATEST);
+const OLD = VERSIONS;                     // alle ZIP (auch die neueste) liegen hinter dem zweiten Passwort
 let OLDPW = null;                         // nur im Speicher dieser Seite, nie gespeichert
 
 async function decryptFile(buf, pw){
@@ -513,26 +513,24 @@ function row(v, i, locked){
   return li;
 }
 
-function renderLatest(){
-  const ul = $("latest"); ul.innerHTML = "";
-  if (LATEST) ul.appendChild(row(LATEST, 0, false));
-  addMsi(ul);
-}
-// MSI-Installationsprogramm: nur zeigen, wenn GitHub es fuer genau diese Version schon gebaut hat
-async function addMsi(ul){
+// Ohne zweites Passwort gibt es nur das MSI-Installationsprogramm.
+async function renderLatest(){
+  const ul = $("latest");
+  const prefix = "https://github.com/Condexmasterultrapro/condex1/releases/download/";
+  let m = null;
   try {
     const r = await fetch("msi.json", {cache: "no-store"});
-    if (!r.ok) return;
-    const m = await r.json();
-    const prefix = "https://github.com/Condexmasterultrapro/condex1/releases/download/";
-    if (!LATEST || m.version !== LATEST.v || !String(m.file).startsWith(prefix) || ul.querySelector(".msi")) return;
-    const li = document.createElement("li");
-    li.className = "msi";
-    li.style.animationDelay = "0.04s";
-    li.innerHTML = '<div class="ico">' + ICON_FILE + '</div><div class="meta"><b>Installationsprogramm</b><small>MSI · ' +
-      (m.size / 1048576).toFixed(0) + ' MB · ohne Python</small></div><a class="dl" href="' + encodeURI(m.file) + '">' + ICON_DL + '<span>Download</span></a>';
-    ul.appendChild(li);
-  } catch (e) { /* ohne MSI bleibt die ZIP */ }
+    if (r.ok) m = await r.json();
+  } catch (e) { m = null; }
+  ul.innerHTML = "";
+  const li = document.createElement("li");
+  if (!m || !String(m.file).startsWith(prefix) || !/^[0-9.]+$/.test(m.version)) {
+    li.innerHTML = '<div class="ico">' + ICON_FILE + '</div><div class="meta"><b>Installationsprogramm</b><small>Wird gerade erstellt – bitte später nochmals schauen.</small></div>';
+  } else {
+    li.innerHTML = '<div class="ico">' + ICON_FILE + '</div><div class="meta"><b>Condex ' + m.version + '</b><small>MSI · ' +
+      (m.size / 1048576).toFixed(0) + ' MB</small></div><a class="dl" href="' + encodeURI(m.file) + '">' + ICON_DL + '<span>Download</span></a>';
+  }
+  ul.appendChild(li);
 }
 function renderOld(filter){
   const ul = $("versions"); ul.innerHTML = "";
