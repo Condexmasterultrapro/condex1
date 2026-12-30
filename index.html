@@ -71,7 +71,7 @@ h1{margin:0;font-size:2.6rem;font-weight:800;letter-spacing:-.035em;line-height:
 .bar.on b{width:100%}
 
 /* Karten */
-#step1,#step2,#list{width:100%;max-width:440px;text-align:left;padding:30px;border-radius:26px;position:relative;
+#step2,#list{width:100%;max-width:440px;text-align:left;padding:30px;border-radius:26px;position:relative;
   background:var(--card);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
   border:1px solid var(--card-b);box-shadow:var(--shadow);animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
 #list{max-width:560px}
@@ -79,15 +79,11 @@ h1{margin:0;font-size:2.6rem;font-weight:800;letter-spacing:-.035em;line-height:
 [hidden]{display:none!important}
 h2{margin:0 0 4px;font-size:1.3rem;letter-spacing:-.02em}
 .lead{margin:0 0 18px;color:var(--mute);font-size:.93rem}
-#step1{text-align:center}
-.lock{width:54px;height:54px;margin:0 auto 12px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 10px 24px rgba(80,100,240,.4)}
-.lock svg{width:26px;height:26px}
 label{display:block;font-size:.82rem;font-weight:600;color:var(--mute);margin:0 0 6px}
 .field{margin-bottom:14px}
 input[type=password],input[type=email],input[type=text]{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;font:inherit;font-size:1rem;color:var(--ink);background:var(--solid);transition:border-color .2s,box-shadow .2s,transform .2s}
 input::placeholder{color:#9aa6bd}
 input:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 4px rgba(63,147,230,.22);transform:translateY(-1px)}
-#step1 input{text-align:center;font-size:1.2rem;letter-spacing:.3em;padding:16px}
 button{position:relative;overflow:hidden;font:inherit;font-weight:700;color:#fff;border:none;border-radius:14px;cursor:pointer;padding:14px 22px;
   background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 10px 24px rgba(70,100,230,.38);transition:transform .15s,box-shadow .2s}
 button:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(70,100,230,.5)}
@@ -106,8 +102,8 @@ form{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
 a{color:var(--a);text-decoration:none;font-weight:600}
 a:hover{text-decoration:underline}
 .small{font-size:.85rem;margin-top:14px;text-align:center}
-#msg1,#msg2{min-height:1.3em;margin:12px 0 0;font-size:.88rem;font-weight:600;color:var(--err);text-align:center}
-#msg1:not(:empty),#msg2:not(:empty){animation:shake .4s}
+#msg2{min-height:1.3em;margin:12px 0 0;font-size:.88rem;font-weight:600;color:var(--err);text-align:center}
+#msg2:not(:empty){animation:shake .4s}
 #msg2.good{color:var(--ok)}
 @keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 
@@ -156,7 +152,7 @@ a:hover{text-decoration:underline}
 .agbCheckRow input{margin-top:3px;width:16px;height:16px;flex:none}
 #dlArea{transition:opacity .25s}
 #dlArea.locked{opacity:.35;filter:grayscale(.5);pointer-events:none;user-select:none}
-@media (max-width:480px){h1{font-size:2.1rem}.dot span.t{display:none}#step1,#step2,#list{padding:22px}.dl span{display:none}}
+@media (max-width:480px){h1{font-size:2.1rem}.dot span.t{display:none}#step2,#list{padding:22px}.dl span{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .old{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
 #latest{list-style:none;margin:0;padding:0}
@@ -180,23 +176,12 @@ a:hover{text-decoration:underline}
 </header>
 
 <nav class="steps" id="steps" aria-label="Fortschritt">
-  <div class="dot act" data-s="1"><i><span>1</span></i><span class="t">Passwort</span></div>
+  <div class="dot act" data-s="1"><i><span>1</span></i><span class="t">Konto</span></div>
   <div class="bar"><b></b></div>
-  <div class="dot" data-s="2"><i><span>2</span></i><span class="t">Konto</span></div>
-  <div class="bar"><b></b></div>
-  <div class="dot" data-s="3"><i><span>3</span></i><span class="t">Download</span></div>
+  <div class="dot" data-s="2"><i><span>2</span></i><span class="t">Download</span></div>
 </nav>
 
 <main style="width:100%;display:flex;justify-content:center">
-<div id="step1">
-  <div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></div>
-  <h2>Willkommen</h2>
-  <p class="lead">Bitte gib das Condex-Passwort ein.</p>
-  <input type="password" id="pw" autocomplete="off" placeholder="••••" aria-label="Passwort">
-  <button id="ok">OK</button>
-  <p id="msg1"></p>
-</div>
-
 <div id="step2" hidden>
   <div class="tabs"><button id="tabLogin" class="act" type="button">Anmelden</button><button id="tabReg" type="button">Registrieren</button></div>
 
@@ -264,7 +249,6 @@ a:hover{text-decoration:underline}
 <p class="foot">Condex · Dateisuche für Windows</p>
 
 <script>
-const KEY_HASH = "2bc164b383ec4cdbd02f2fd67b65667ea99ce787fe7bd975e3dfef05c875f393";
 const VERSIONS = [
   {v:"1.7.65",  file:"Condex-1.7.65.zip",  note:"Aktuellste Version", latest:true},
   {v:"1.7.64",  file:"Condex-1.7.64.zip",  note:""},
@@ -357,16 +341,12 @@ const $ = id => document.getElementById(id);
 let sb = null;
 try { sb = supabase.createClient(SB_URL, SB_KEY); } catch (e) {}
 
-async function sha256(t){
-  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
-  return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join("");
-}
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // ---------- Schritte ----------
-const STEP_NO = {step1: 1, step2: 2, list: 3};
+const STEP_NO = {step2: 1, list: 2};
 function show(id){
-  ["step1","step2","list"].forEach(x => $(x).hidden = (x !== id));
+  ["step2","list"].forEach(x => $(x).hidden = (x !== id));
   const n = STEP_NO[id];
   document.querySelectorAll(".dot").forEach(d => {
     const s = +d.dataset.s;
@@ -405,18 +385,17 @@ function fehler(m){
   return "Fehler: " + m;
 }
 
-async function checkPw(){
-  if (await sha256($("pw").value.trim()) !== KEY_HASH) { $("msg1").textContent = ""; void $("msg1").offsetWidth; $("msg1").textContent = "Falsches Passwort."; return; }
-  $("msg1").textContent = "";
+// Beim Oeffnen: wer noch angemeldet ist, kommt direkt zum Download.
+async function start(){
   if (sb) {
-    const { data } = await sb.auth.getSession();
-    if (data && data.session) { enter(data.session.user.email); return; }
+    try {
+      const { data } = await sb.auth.getSession();
+      if (data && data.session) { enter(data.session.user.email); return; }
+    } catch (e) {}
   }
   show("step2");
   if (!sb) msg2("Login-Dienst nicht erreichbar.");
 }
-$("ok").addEventListener("click", checkPw);
-$("pw").addEventListener("keydown", e => { if (e.key === "Enter") checkPw(); });
 
 function tab(w){
   $("formLogin").hidden = (w !== "login"); $("formReg").hidden = (w !== "reg");
@@ -581,6 +560,7 @@ function enter(email){
 }
 $("q").addEventListener("input", e => renderList(e.target.value));
 $("logout").addEventListener("click", async e => { e.preventDefault(); if (sb) await sb.auth.signOut(); location.reload(); });
+start();
 </script>
 </body>
 </html>
