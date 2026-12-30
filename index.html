@@ -144,12 +144,15 @@ a:hover{text-decoration:underline}
 .none{text-align:center;color:var(--mute);padding:18px;font-size:.92rem}
 .foot{margin-top:26px;font-size:.8rem;color:var(--mute);text-align:center;animation:drop 1s .3s both}
 .hint{text-align:center;color:var(--mute);font-size:.8rem;margin-top:12px}
-.agb{border:1.5px solid var(--line);background:var(--solid);border-radius:16px;padding:16px 18px;margin-bottom:20px}
-.agb h2{margin-top:0}
-.agbList{margin:0 0 12px;padding-left:20px;color:var(--mute);font-size:.84rem;line-height:1.5}
-.agbList li+li{margin-top:8px}
-.agbCheckRow{display:flex;align-items:flex-start;gap:9px;font-size:.86rem;color:var(--ink);cursor:pointer;font-weight:600}
-.agbCheckRow input{margin-top:3px;width:16px;height:16px;flex:none}
+.agb{border:1.5px solid var(--line);background:var(--solid);border-radius:18px;padding:26px 28px;margin-bottom:24px}
+.agb h2{margin:0 0 6px;font-size:1.35rem}
+.agbText{color:var(--ink);font-size:1rem;line-height:1.65}
+.agbText h3{margin:20px 0 6px;font-size:1.08rem}
+.agbText p{margin:0 0 10px}
+.agbCheckRow{display:flex;align-items:flex-start;gap:11px;margin-top:20px;padding-top:18px;border-top:1.5px solid var(--line);font-size:1.02rem;color:var(--ink);cursor:pointer;font-weight:600}
+.agbCheckRow input{margin-top:3px;width:20px;height:20px;flex:none}
+#list:not([hidden]){max-width:720px}
+@media (max-width:480px){.agb{padding:18px 16px}}
 #dlArea{transition:opacity .25s}
 #dlArea.locked{opacity:.35;filter:grayscale(.5);pointer-events:none;user-select:none}
 @media (max-width:480px){h1{font-size:2.1rem}.dot span.t{display:none}#step2,#list{padding:22px}.dl span{display:none}}
@@ -211,13 +214,39 @@ a:hover{text-decoration:underline}
   </div>
 
   <div class="agb">
-    <h2>Bedingungen</h2>
-    <ul class="agbList">
-      <li>Condex ist zur Zeit eine <b>Testversion</b>. Sie kann Fehler enthalten, sich noch ändern und ist nicht vollständig geprüft.</li>
-      <li>Condex übermittelt beim Start und danach in regelmässigen Abständen ein paar technische Angaben an den Entwickler (installierte Version, ein zufälliger, anonymer Installations-Code und – falls in den Einstellungen angegeben – die E-Mail-Adresse der Fernverwaltung). Das dient dazu, Condex zu verbessern und – falls nötig – eine einzelne Testinstallation aus der Ferne stillzulegen. Es werden keine eigenen Dateien, Suchbegriffe oder Suchergebnisse übermittelt.</li>
-      <li>Mit dem Häkchen unten bestätigst du, dass du das gelesen hast, damit einverstanden bist und weisst, dass es sich um eine Testversion handelt. Dieser Text ist eine einfache, selbst verfasste Erklärung und kein rechtlich geprüftes Dokument.</li>
-    </ul>
-    <label class="agbCheckRow"><input type="checkbox" id="agbCheck"> Ich habe die Bedingungen gelesen und stimme zu.</label>
+    <h2>Allgemeine Geschäftsbedingungen (AGB)</h2>
+    <div class="agbText">
+      <h3>1. Worum es geht</h3>
+      <p>Diese Bedingungen gelten für den Download und die Nutzung von Condex, einer Dateisuche für Windows 11, und für diese Download-Seite.</p>
+      <p>Wer das Häkchen unten setzt oder Condex installiert, erklärt sich damit einverstanden. Wer nicht einverstanden ist, lädt Condex nicht herunter und benutzt es nicht.</p>
+      <h3>2. Testversion</h3>
+      <p>Condex ist zur Zeit eine <b>Testversion</b>. Sie kann Fehler enthalten, abstürzen, hängen bleiben, Dateien nicht finden und sich jederzeit ändern. Sie ist nicht vollständig geprüft.</p>
+      <p>Es gibt keinen Anspruch auf bestimmte Funktionen, auf Updates, auf Hilfe oder darauf, dass diese Seite erreichbar bleibt.</p>
+      <h3>3. Konto auf dieser Seite</h3>
+      <p>Für den Download brauchst du ein Konto mit E-Mail-Adresse und Passwort. Das Konto wird beim Dienstleister Supabase geführt. Wähle ein eigenes Passwort, das du sonst nirgends benutzt.</p>
+      <p>Zugangsdaten, Passwörter, Lizenzschlüssel und die Condex-Dateien darfst du nicht ohne Erlaubnis des Entwicklers weitergeben.</p>
+      <h3>4. Welche Daten Condex überträgt</h3>
+      <p>Condex meldet sich beim Start und danach etwa alle 20 Minuten beim Entwickler (über Supabase). Übertragen werden die installierte Version, ein zufälliger Installations-Code und, falls in den Einstellungen angegeben, deine E-Mail-Adresse. Jede Installation erhält eine Nummer.</p>
+      <p>Ohne E-Mail-Adresse ist in diesen Angaben kein Name enthalten. Mit E-Mail-Adresse kann der Entwickler die Installation dir zuordnen. Wie bei jeder Internetverbindung sieht der empfangende Dienst auch deine IP-Adresse.</p>
+      <p>Für Updates fragt Condex diese Seite und GitHub ab, je nach Einstellung auch im Hintergrund. KI-Modelle werden von Hugging Face heruntergeladen.</p>
+      <p>Deine Dateien, Dateinamen, Suchbegriffe, Suchergebnisse und Fotos werden dabei nicht an den Entwickler übermittelt.</p>
+      <h3>5. Fernstilllegung</h3>
+      <p><b>Der Entwickler kann eine einzelne Installation aus der Ferne stilllegen.</b> Condex zeigt dann einen Hinweis und deinstalliert sich: Programm, Einstellungen, Lizenz-Status, Bildindex und KI-Modelle werden endgültig gelöscht, nicht in den Papierkorb gelegt. Deine eigenen Dateien bleiben dabei unberührt.</p>
+      <h3>6. Was auf deinem PC gespeichert wird</h3>
+      <p>Condex speichert Einstellungen, Suchindex, Kategorien und, falls du die Funktion nutzt, Daten zur Erkennung von Personen auf Fotos lokal auf deinem PC.</p>
+      <p>Wenn du nach Personen suchst, bist du selbst dafür verantwortlich, dass du das bei den abgebildeten Menschen darfst.</p>
+      <h3>7. Deine Dateien</h3>
+      <p>Du darfst Condex nur auf Geräten und Daten einsetzen, auf die du zugreifen darfst.</p>
+      <p><b>Löschfunktionen (z. B. bei Duplikaten, Treffern oder Ordnern) betreffen deine echten Dateien.</b> Prüfe vor dem Bestätigen, was ausgewählt ist, und verlass dich nicht darauf, dass alles im Papierkorb landet. Mach regelmässig eine Sicherungskopie wichtiger Daten.</p>
+      <p>OneDrive wird nur durchsucht, wenn du das in den Einstellungen anhakst. Dabei können Dateien vorübergehend heruntergeladen werden.</p>
+      <h3>8. Haftung</h3>
+      <p>Du benutzt Condex auf eigenes Risiko. Soweit das Gesetz es zulässt, haftet der Entwickler nicht für Schäden durch die Nutzung oder den Ausfall von Condex, etwa verlorene oder gelöschte Dateien, und gibt keine Gewährleistung. Die Haftung für absichtlich oder grobfahrlässig verursachte Schäden bleibt bestehen.</p>
+      <p>Die Passwort- und Lizenzsperren sind einfache Schranken und keine Sicherheitsgarantie.</p>
+      <h3>9. Änderungen und Schluss</h3>
+      <p>Diese Bedingungen können angepasst werden. Es gilt die Fassung, die beim Download auf dieser Seite steht. Du kannst Condex jederzeit deinstallieren. Es gilt Schweizer Recht.</p>
+      <p>Dieser Text ist selbst verfasst und <b>nicht rechtlich geprüft</b>. Stand: 30. Dezember 2026.</p>
+    </div>
+    <label class="agbCheckRow"><input type="checkbox" id="agbCheck"> Ich habe die AGB gelesen und stimme zu.</label>
   </div>
 
   <div id="dlArea" class="locked">
@@ -524,10 +553,10 @@ const renderList = renderOld;
 (function(){
   const box = $("agbCheck"), area = $("dlArea");
   function apply(){ area.classList.toggle("locked", !box.checked); }
-  try { box.checked = localStorage.getItem("condexAgb") === "1"; } catch(e) {}
+  try { box.checked = localStorage.getItem("condexAgb2") === "1"; } catch(e) {}
   apply();
   box.addEventListener("change", () => {
-    try { localStorage.setItem("condexAgb", box.checked ? "1" : "0"); } catch(e) {}
+    try { localStorage.setItem("condexAgb2", box.checked ? "1" : "0"); } catch(e) {}
     apply();
   });
 })();
