@@ -1,7 +1,8 @@
 {
- "version": "1.7.66",
- "file": "downloads/Condex-1.7.66.zip",
- "sha256": "99151bda941d7072977ffcb9eb9ba32e5f89c93d89cada415eecc748e01a4c3d",
- "size": 2489186,
- "notes": "Die MSI startet jetzt direkt den Setup-Assistenten."
+ "version": "1.8.0",
+ "label": "Alpha 1.0",
+ "file": "downloads/Condex-Alpha-1.0.zip",
+ "sha256": "445505628886c3907fc762a245d511960ef181758c08ca15497dd42643d72507",
+ "size": 2486738,
+ "notes": "Alpha 1.0: ohne Lizenzschlüssel."
 }
