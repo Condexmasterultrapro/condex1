@@ -1,8 +1,8 @@
 {
-  "version": "1.8.1",
-  "label": "Alpha 1.1",
-  "file": "https://github.com/Condexmasterultrapro/condex1/releases/download/v1.8.1/Condex-1.8.1.msi",
-  "sha256": "df4453c3898cbac2ca3839a05b68662c9e645938af7b914dc0cc23f942f0962f",
-  "size": 135610368,
-  "notes": "Setup-Assistent verbessert."
+  "version": "1.8.2",
+  "label": "Alpha 1.2",
+  "file": "https://github.com/Condexmasterultrapro/condex1/releases/download/v1.8.2/Condex-1.8.2.msi",
+  "sha256": "07418bac743dfddf72a44cebeb233407d001f1e4a00438e02ed70b443808076c",
+  "size": 135651328,
+  "notes": "Neu: Ordnen – Ordnerstruktur lernen und Downloads einsortieren."
 }
