@@ -59,32 +59,6 @@ jobs:
           if (-not $p.WaitForExit(120000)) { $p.Kill(); throw "Condex.exe --update-check haengt" }
           if ($p.ExitCode -ne 0) { throw "Condex.exe endet mit Fehler $($p.ExitCode)" }
           Write-Host "::notice::update-check fertig"
-          schtasks /Delete /TN CondexUpdateLogon /F 2>$null
-          schtasks /Delete /TN CondexUpdatePeriodic /F 2>$null
-          Warte "/x `"$msi`" /qn /norestart" "Deinstallation" "weg.log"
-          exit 0
-
-      # Wie beim Doppelklick (mit Fortschrittsfenster): Condex muss danach mit --setup laufen.
-      # Die ::notice-Zeilen zeigen, wo es steht, falls etwas haengt.
-      - name: Doppelklick-Probe (Setup startet)
-        timeout-minutes: 6
-        run: |
-          function Warte($argumente, $was) {
-            $p = Start-Process msiexec -ArgumentList $argumente -PassThru
-            $null = $p.Handle
-            if (-not $p.WaitForExit(120000)) { throw "$was haengt" }
-            if ($p.ExitCode -ne 0) { throw "$was fehlgeschlagen: $($p.ExitCode)" }
-            Write-Host "::notice::$was fertig"
-          }
-          $msi = "$PWD\Condex-$env:VERSION.msi"
-          Warte "/i `"$msi`" /passive /norestart /l*v passiv.log" "Installation mit Fenster"
-          Start-Sleep -Seconds 25
-          $lauf = Get-CimInstance Win32_Process -Filter "Name='Condex.exe'" | Where-Object { $_.CommandLine -match '--setup' }
-          if (-not $lauf) { Get-Content passiv.log -Tail 40; throw "Condex wurde nach der Installation nicht gestartet" }
-          Write-Host "::notice::Condex laeuft mit --setup"
-          taskkill /F /T /IM Condex.exe | Out-Null
-          Start-Sleep -Seconds 5
-          Warte "/x `"$msi`" /qn /norestart" "Deinstallation"
           exit 0
 
       - name: Als Release veroeffentlichen
@@ -115,3 +89,60 @@ jobs:
           git commit -m "MSI $env:VERSION veroeffentlicht"
           git pull --rebase
           git push
+
+  # Laeuft nach der Veroeffentlichung: ein haengender Test haelt die MSI nicht mehr auf.
+  probe:
+    needs: msi
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Veroeffentlichte MSI holen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo $env:GITHUB_REPOSITORY --pattern "*.msi" --output condex.msi
+
+      - name: Deinstallation pruefen
+        timeout-minutes: 7
+        run: |
+          function Lage($log) {
+            Get-Content $log -ErrorAction SilentlyContinue | Select-String 'SetupStarten|UILevel|Return value 3' |
+              Select-Object -First 12 | ForEach-Object { Write-Host "::notice::$($_.Line)" }
+            Get-CimInstance Win32_Process -Filter "Name='Condex.exe'" |
+              ForEach-Object { Write-Host "::notice::laeuft: $($_.CommandLine)" }
+          }
+          function Warte($argumente, $was, $log) {
+            $p = Start-Process msiexec -ArgumentList "$argumente /l*v $log" -PassThru
+            $null = $p.Handle
+            if (-not $p.WaitForExit(150000)) { Lage $log; throw "$was haengt" }
+            if ($p.ExitCode -ne 0) { Lage $log; throw "$was fehlgeschlagen: $($p.ExitCode)" }
+            Write-Host "::notice::$was fertig"
+          }
+          $msi = "$PWD\condex.msi"
+          Warte "/i `"$msi`" /qn /norestart" "Stille Installation" "install.log"
+          Write-Host "::notice::Deinstallation beginnt"
+          Warte "/x `"$msi`" /qn /norestart" "Deinstallation" "weg.log"
+          exit 0
+
+      # Wie beim Doppelklick (mit Fortschrittsfenster): Condex muss danach mit --setup laufen.
+      # Die ::notice-Zeilen zeigen, wo es steht, falls etwas haengt.
+      - name: Doppelklick-Probe (Setup startet)
+        timeout-minutes: 6
+        run: |
+          function Warte($argumente, $was) {
+            $p = Start-Process msiexec -ArgumentList $argumente -PassThru
+            $null = $p.Handle
+            if (-not $p.WaitForExit(120000)) { throw "$was haengt" }
+            if ($p.ExitCode -ne 0) { throw "$was fehlgeschlagen: $($p.ExitCode)" }
+            Write-Host "::notice::$was fertig"
+          }
+          $msi = "$PWD\condex.msi"
+          Warte "/i `"$msi`" /passive /norestart /l*v passiv.log" "Installation mit Fenster"
+          Start-Sleep -Seconds 25
+          $lauf = Get-CimInstance Win32_Process -Filter "Name='Condex.exe'" | Where-Object { $_.CommandLine -match '--setup' }
+          if (-not $lauf) { Get-Content passiv.log -Tail 40; throw "Condex wurde nach der Installation nicht gestartet" }
+          Write-Host "::notice::Condex laeuft mit --setup"
+          taskkill /F /T /IM Condex.exe | Out-Null
+          Start-Sleep -Seconds 5
+          Warte "/x `"$msi`" /qn /norestart" "Deinstallation"
+          exit 0
