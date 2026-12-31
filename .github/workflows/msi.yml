@@ -31,22 +31,37 @@ jobs:
           dotnet tool install --global wix --version 5.0.2
           wix build msi/condex.wxs -arch x64 -d "Version=$env:VERSION" -d "Dist=$env:DIST" -d "Assets=$env:ASSETS" -o "Condex-$env:VERSION.msi"
 
+      # Nie Start-Process -Wait: das wartet auch auf ein gestartetes Condex. Die ::notice-Zeilen zeigen den Stand.
       - name: Installieren, starten, deinstallieren (Probe auf echtem Windows)
+        timeout-minutes: 8
         run: |
+          function Lage($log) {
+            Get-Content $log -ErrorAction SilentlyContinue | Select-String 'SetupStarten|UILevel|Return value 3' |
+              Select-Object -First 12 | ForEach-Object { Write-Host "::notice::$($_.Line)" }
+            Get-CimInstance Win32_Process -Filter "Name='Condex.exe'" |
+              ForEach-Object { Write-Host "::notice::laeuft: $($_.CommandLine)" }
+          }
+          function Warte($argumente, $was, $log) {
+            $p = Start-Process msiexec -ArgumentList "$argumente /l*v $log" -PassThru
+            $null = $p.Handle
+            if (-not $p.WaitForExit(150000)) { Lage $log; throw "$was haengt" }
+            if ($p.ExitCode -ne 0) { Lage $log; throw "$was fehlgeschlagen: $($p.ExitCode)" }
+            Write-Host "::notice::$was fertig"
+          }
           $msi = "$PWD\Condex-$env:VERSION.msi"
-          $p = Start-Process msiexec -ArgumentList "/i `"$msi`" /qn /norestart /l*v install.log" -Wait -PassThru
-          if ($p.ExitCode -ne 0) { Get-Content install.log -Tail 40; throw "Installation fehlgeschlagen: $($p.ExitCode)" }
+          Warte "/i `"$msi`" /qn /norestart" "Stille Installation" "install.log"
+          if (Get-Process Condex -ErrorAction SilentlyContinue) { Lage install.log; throw "Stille Installation darf Condex nicht starten" }
           $ordner = "$env:LOCALAPPDATA\Programs\Condex"
-          if (Get-Process Condex -ErrorAction SilentlyContinue) { throw "Stille Installation darf Condex nicht starten" }
           if (-not (Test-Path "$ordner\Condex.exe")) { throw "Condex.exe fehlt nach der Installation" }
           if (-not (Test-Path "$ordner\msi-installation.txt")) { throw "Markierung fehlt" }
           $p = Start-Process "$ordner\Condex.exe" -ArgumentList "--update-check" -PassThru
+          $null = $p.Handle
           if (-not $p.WaitForExit(120000)) { $p.Kill(); throw "Condex.exe --update-check haengt" }
           if ($p.ExitCode -ne 0) { throw "Condex.exe endet mit Fehler $($p.ExitCode)" }
+          Write-Host "::notice::update-check fertig"
           schtasks /Delete /TN CondexUpdateLogon /F 2>$null
           schtasks /Delete /TN CondexUpdatePeriodic /F 2>$null
-          $p = Start-Process msiexec -ArgumentList "/x `"$msi`" /qn /norestart" -Wait -PassThru
-          if ($p.ExitCode -ne 0) { throw "Deinstallation fehlgeschlagen: $($p.ExitCode)" }
+          Warte "/x `"$msi`" /qn /norestart" "Deinstallation" "weg.log"
           exit 0
 
       # Wie beim Doppelklick (mit Fortschrittsfenster): Condex muss danach mit --setup laufen.
