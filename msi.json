@@ -1,8 +1,8 @@
 {
-  "version": "1.8.0",
-  "label": "Alpha 1.0",
-  "file": "https://github.com/Condexmasterultrapro/condex1/releases/download/v1.8.0/Condex-1.8.0.msi",
-  "sha256": "a591a12c21b2f41ebde8f1fd68e6d9b7c94d4a9bec06ebea75d79777deddf9af",
+  "version": "1.8.1",
+  "label": "Alpha 1.1",
+  "file": "https://github.com/Condexmasterultrapro/condex1/releases/download/v1.8.1/Condex-1.8.1.msi",
+  "sha256": "df4453c3898cbac2ca3839a05b68662c9e645938af7b914dc0cc23f942f0962f",
   "size": 135610368,
-  "notes": "Alpha 1.0: ohne Lizenzschlüssel."
+  "notes": "Setup-Assistent verbessert."
 }
