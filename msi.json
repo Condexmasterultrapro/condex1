@@ -1,7 +1,8 @@
 {
-  "version": "1.7.66",
-  "file": "https://github.com/Condexmasterultrapro/condex1/releases/download/v1.7.66/Condex-1.7.66.msi",
-  "sha256": "c15df2abe472386139fb5b7f3452bd455c340c1c3a1b85356b29fc141165c788",
-  "size": 135622656,
-  "notes": "Die MSI startet jetzt direkt den Setup-Assistenten."
+  "version": "1.8.0",
+  "label": "Alpha 1.0",
+  "file": "https://github.com/Condexmasterultrapro/condex1/releases/download/v1.8.0/Condex-1.8.0.msi",
+  "sha256": "a591a12c21b2f41ebde8f1fd68e6d9b7c94d4a9bec06ebea75d79777deddf9af",
+  "size": 135610368,
+  "notes": "Alpha 1.0: ohne Lizenzschlüssel."
 }
