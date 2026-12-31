@@ -1,8 +1,8 @@
 {
- "version": "1.8.0",
- "label": "Alpha 1.0",
- "file": "downloads/Condex-Alpha-1.0.zip",
- "sha256": "445505628886c3907fc762a245d511960ef181758c08ca15497dd42643d72507",
- "size": 2486738,
- "notes": "Alpha 1.0: ohne Lizenzschlüssel."
+ "version": "1.8.1",
+ "label": "Alpha 1.1",
+ "file": "downloads/Condex-Alpha-1.1.zip",
+ "sha256": "a89d3103d4b28de8e3c70f1c5f97e1771fc4a9493681a3800089e9eccf2be9fc",
+ "size": 2487277,
+ "notes": "Setup-Assistent verbessert."
 }
