@@ -13,10 +13,15 @@
       </Directory>
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="StartupFolder" />
     <!-- Nach der Installation per Doppelklick direkt Condex mit dem Setup-Assistenten starten.
          Nicht bei stillen Updates (/qn, UILevel 2) und nicht beim Deinstallieren. -->
     <CustomAction Id="SetupStarten" FileRef="CondexExe" ExeCommand="--setup" Return="asyncNoWait" Impersonate="yes" />
+    <!-- Vor Update und Deinstallation die Ueberwachung im Hintergrund beenden, sonst ist die exe gesperrt -->
+    <CustomAction Id="CondexBeenden" Directory="INSTALLFOLDER" Return="ignore"
+                  ExeCommand="&quot;[SystemFolder]taskkill.exe&quot; /F /IM Condex.exe" />
     <InstallExecuteSequence>
+      <Custom Action="CondexBeenden" Before="InstallValidate" Condition="WIX_UPGRADE_DETECTED OR REMOVE=&quot;ALL&quot;" />
       <Custom Action="SetupStarten" After="InstallFinalize" Condition="NOT Installed AND UILevel &gt;= 3" />
     </InstallExecuteSequence>
     <Feature Id="Main">
@@ -24,6 +29,11 @@
         <File Id="CondexExe" Source="$(Dist)\Condex.exe" KeyPath="yes">
           <Shortcut Id="StartMenu" Directory="ProgramMenuFolder" Name="Condex" WorkingDirectory="INSTALLFOLDER" Icon="condex.ico" />
         </File>
+        <!-- Von Condex angelegt («Ordnen»): beim Entfernen mit weg -->
+        <RemoveRegistryKey Root="HKCU" Key="Software\Classes\Directory\shell\CondexOrdnen" Action="removeOnUninstall" />
+        <RemoveRegistryKey Root="HKCU" Key="Software\Classes\Directory\Background\shell\CondexOrdnen" Action="removeOnUninstall" />
+        <RemoveRegistryKey Root="HKCU" Key="Software\Classes\Drive\shell\CondexOrdnen" Action="removeOnUninstall" />
+        <RemoveFile Id="WaechterStart" Directory="StartupFolder" Name="Condex Waechter.lnk" On="uninstall" />
       </Component>
       <!-- Daran erkennt Condex, dass es per MSI installiert ist und Updates als MSI holt. -->
       <Component Directory="INSTALLFOLDER" Guid="4A8D2E91-7B35-4C02-9F6E-52C1A0B3D784">

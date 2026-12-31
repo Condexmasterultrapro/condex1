@@ -1,8 +1,8 @@
 {
- "version": "1.8.1",
- "label": "Alpha 1.1",
- "file": "downloads/Condex-Alpha-1.1.zip",
- "sha256": "a89d3103d4b28de8e3c70f1c5f97e1771fc4a9493681a3800089e9eccf2be9fc",
- "size": 2487277,
- "notes": "Setup-Assistent verbessert."
+ "version": "1.8.2",
+ "label": "Alpha 1.2",
+ "file": "downloads/Condex-Alpha-1.2.zip",
+ "sha256": "4fe5266c7450199d15196eefb86ebb9ddcd618a010e2b40c42eacdb11303b631",
+ "size": 2501918,
+ "notes": "Neu: Ordnen – Ordnerstruktur lernen und Downloads einsortieren."
 }

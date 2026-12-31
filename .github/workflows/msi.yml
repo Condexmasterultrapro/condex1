@@ -61,6 +61,17 @@ jobs:
           Write-Host "::notice::update-check fertig"
           exit 0
 
+      - name: Ordnen-Selbsttest auf Windows
+        timeout-minutes: 4
+        run: |
+          $exe = "$env:LOCALAPPDATA\Programs\Condex\Condex.exe"
+          $aus = "$env:RUNNER_TEMP\sortier.txt"
+          $p = Start-Process $exe -ArgumentList "--sortier-test `"$aus`"" -PassThru
+          $null = $p.Handle
+          if (-not $p.WaitForExit(150000)) { $p.Kill(); throw "Selbsttest haengt" }
+          Get-Content $aus -Encoding utf8 | ForEach-Object { Write-Host "::notice::$_" }
+          if ($p.ExitCode -ne 0) { throw "Selbsttest fehlgeschlagen" }
+
       - name: Als Release veroeffentlichen
         env:
           GH_TOKEN: ${{ github.token }}
@@ -124,6 +135,37 @@ jobs:
           Write-Host "::notice::Deinstallation beginnt"
           Warte "/x `"$msi`" /qn /norestart" "Deinstallation" "weg.log"
           exit 0
+
+      - name: Ueberwachung pruefen (Datei wird im Hintergrund einsortiert)
+        timeout-minutes: 4
+        run: |
+          $msi = "$PWD\condex.msi"
+          $p = Start-Process msiexec -ArgumentList "/i `"$msi`" /qn /norestart" -PassThru
+          if (-not $p.WaitForExit(120000)) { throw "Installation haengt" }
+          $basis = "$env:USERPROFILE\sortierprobe"
+          $ablage = "$basis\Ablage"; $eingang = "$basis\Eingang"
+          New-Item -ItemType Directory -Force "$ablage\Rechnungen", $eingang, "$env:LOCALAPPDATA\Condex" | Out-Null
+          '{"fern_email":"probe@example.com","fern_email_bestaetigt":true}' | Set-Content "$env:LOCALAPPDATA\Condex\settings.json" -Encoding ascii
+          $daten = @{
+            strukturen = @{ $ablage.ToLower() = @{ pfad = $ablage; ordner = @{ Rechnungen = @{ anzahl = 1; namen = @{}; typen = @{ ".txt" = 1 }; inhalt = @{} } } } }
+            ueberwacht = @(@{ pfad = $eingang; ziel = $ablage; auto = $true })
+            bekannt = @{}
+            verlauf = @()
+          }
+          [IO.File]::WriteAllText("$env:LOCALAPPDATA\Condex\einsortieren.json", ($daten | ConvertTo-Json -Depth 8))
+          Start-Process "$env:LOCALAPPDATA\Programs\Condex\Condex.exe" -ArgumentList "--waechter"
+          Start-Sleep -Seconds 20
+          Set-Content "$eingang\Rechnung Juni.txt" "Betrag"
+          Start-Sleep -Seconds 25
+          if (-not (Test-Path "$ablage\Rechnungen\Rechnung Juni.txt")) { throw "Datei wurde nicht einsortiert" }
+          Write-Host "::notice::Datei im Hintergrund einsortiert"
+          if (-not (Get-Process Condex -ErrorAction SilentlyContinue)) { throw "Waechter laeuft nicht mehr" }
+          $p = Start-Process msiexec -ArgumentList "/x `"$msi`" /qn /norestart" -PassThru
+          if (-not $p.WaitForExit(120000)) { throw "Deinstallation mit laufendem Waechter haengt" }
+          Start-Sleep -Seconds 5
+          if (Get-Process Condex -ErrorAction SilentlyContinue) { throw "Waechter lief nach der Deinstallation weiter" }
+          Write-Host "::notice::Deinstallation beendet den Waechter"
+          Remove-Item -Recurse -Force $basis, "$env:LOCALAPPDATA\Condex" -ErrorAction SilentlyContinue
 
       # Wie beim Doppelklick (mit Fortschrittsfenster): Condex muss danach mit --setup laufen.
       # Die ::notice-Zeilen zeigen, wo es steht, falls etwas haengt.
