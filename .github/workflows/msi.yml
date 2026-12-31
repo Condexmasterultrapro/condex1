@@ -47,19 +47,29 @@ jobs:
           schtasks /Delete /TN CondexUpdatePeriodic /F 2>$null
           $p = Start-Process msiexec -ArgumentList "/x `"$msi`" /qn /norestart" -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "Deinstallation fehlgeschlagen: $($p.ExitCode)" }
-          # Wie beim Doppelklick (mit Fortschrittsfenster): Condex muss danach mit --setup laufen
-          # Ohne -Wait: das wuerde auch auf das gestartete Condex warten und nie enden
-          $p = Start-Process msiexec -ArgumentList "/i `"$msi`" /passive /norestart" -PassThru
-          $null = $p.Handle
-          if (-not $p.WaitForExit(300000)) { throw "Installation (passive) haengt" }
-          if ($p.ExitCode -ne 0) { throw "Installation (passive) fehlgeschlagen: $($p.ExitCode)" }
+          exit 0
+
+      # Wie beim Doppelklick (mit Fortschrittsfenster): Condex muss danach mit --setup laufen.
+      # Die ::notice-Zeilen zeigen, wo es steht, falls etwas haengt.
+      - name: Doppelklick-Probe (Setup startet)
+        timeout-minutes: 6
+        run: |
+          function Warte($argumente, $was) {
+            $p = Start-Process msiexec -ArgumentList $argumente -PassThru
+            $null = $p.Handle
+            if (-not $p.WaitForExit(120000)) { throw "$was haengt" }
+            if ($p.ExitCode -ne 0) { throw "$was fehlgeschlagen: $($p.ExitCode)" }
+            Write-Host "::notice::$was fertig"
+          }
+          $msi = "$PWD\Condex-$env:VERSION.msi"
+          Warte "/i `"$msi`" /passive /norestart /l*v passiv.log" "Installation mit Fenster"
           Start-Sleep -Seconds 25
           $lauf = Get-CimInstance Win32_Process -Filter "Name='Condex.exe'" | Where-Object { $_.CommandLine -match '--setup' }
-          if (-not $lauf) { throw "Condex wurde nach der Installation nicht gestartet" }
-          Get-Process Condex | Stop-Process -Force
-          Start-Sleep -Seconds 3
-          $p = Start-Process msiexec -ArgumentList "/x `"$msi`" /qn /norestart" -Wait -PassThru
-          if ($p.ExitCode -ne 0) { throw "Deinstallation fehlgeschlagen: $($p.ExitCode)" }
+          if (-not $lauf) { Get-Content passiv.log -Tail 40; throw "Condex wurde nach der Installation nicht gestartet" }
+          Write-Host "::notice::Condex laeuft mit --setup"
+          taskkill /F /T /IM Condex.exe | Out-Null
+          Start-Sleep -Seconds 5
+          Warte "/x `"$msi`" /qn /norestart" "Deinstallation"
           exit 0
 
       - name: Als Release veroeffentlichen
