@@ -48,7 +48,10 @@ jobs:
           $p = Start-Process msiexec -ArgumentList "/x `"$msi`" /qn /norestart" -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "Deinstallation fehlgeschlagen: $($p.ExitCode)" }
           # Wie beim Doppelklick (mit Fortschrittsfenster): Condex muss danach mit --setup laufen
-          $p = Start-Process msiexec -ArgumentList "/i `"$msi`" /passive /norestart" -Wait -PassThru
+          # Ohne -Wait: das wuerde auch auf das gestartete Condex warten und nie enden
+          $p = Start-Process msiexec -ArgumentList "/i `"$msi`" /passive /norestart" -PassThru
+          $null = $p.Handle
+          if (-not $p.WaitForExit(300000)) { throw "Installation (passive) haengt" }
           if ($p.ExitCode -ne 0) { throw "Installation (passive) fehlgeschlagen: $($p.ExitCode)" }
           Start-Sleep -Seconds 25
           $lauf = Get-CimInstance Win32_Process -Filter "Name='Condex.exe'" | Where-Object { $_.CommandLine -match '--setup' }
