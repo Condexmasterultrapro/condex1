@@ -13,6 +13,12 @@
       </Directory>
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder" />
+    <!-- Nach der Installation per Doppelklick direkt Condex mit dem Setup-Assistenten starten.
+         Nicht bei stillen Updates (/qn, UILevel 2) und nicht beim Deinstallieren. -->
+    <CustomAction Id="SetupStarten" FileRef="CondexExe" ExeCommand="--setup" Return="asyncNoWait" Impersonate="yes" />
+    <InstallExecuteSequence>
+      <Custom Action="SetupStarten" After="InstallFinalize" Condition="NOT Installed AND UILevel &gt;= 3" />
+    </InstallExecuteSequence>
     <Feature Id="Main">
       <Component Directory="INSTALLFOLDER" Guid="B2F7A9D4-3C61-4E88-A5F0-1D9B7E6C8A23">
         <File Id="CondexExe" Source="$(Dist)\Condex.exe" KeyPath="yes">

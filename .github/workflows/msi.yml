@@ -37,6 +37,7 @@ jobs:
           $p = Start-Process msiexec -ArgumentList "/i `"$msi`" /qn /norestart /l*v install.log" -Wait -PassThru
           if ($p.ExitCode -ne 0) { Get-Content install.log -Tail 40; throw "Installation fehlgeschlagen: $($p.ExitCode)" }
           $ordner = "$env:LOCALAPPDATA\Programs\Condex"
+          if (Get-Process Condex -ErrorAction SilentlyContinue) { throw "Stille Installation darf Condex nicht starten" }
           if (-not (Test-Path "$ordner\Condex.exe")) { throw "Condex.exe fehlt nach der Installation" }
           if (-not (Test-Path "$ordner\msi-installation.txt")) { throw "Markierung fehlt" }
           $p = Start-Process "$ordner\Condex.exe" -ArgumentList "--update-check" -PassThru
@@ -44,6 +45,16 @@ jobs:
           if ($p.ExitCode -ne 0) { throw "Condex.exe endet mit Fehler $($p.ExitCode)" }
           schtasks /Delete /TN CondexUpdateLogon /F 2>$null
           schtasks /Delete /TN CondexUpdatePeriodic /F 2>$null
+          $p = Start-Process msiexec -ArgumentList "/x `"$msi`" /qn /norestart" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Deinstallation fehlgeschlagen: $($p.ExitCode)" }
+          # Wie beim Doppelklick (mit Fortschrittsfenster): Condex muss danach mit --setup laufen
+          $p = Start-Process msiexec -ArgumentList "/i `"$msi`" /passive /norestart" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Installation (passive) fehlgeschlagen: $($p.ExitCode)" }
+          Start-Sleep -Seconds 25
+          $lauf = Get-CimInstance Win32_Process -Filter "Name='Condex.exe'" | Where-Object { $_.CommandLine -match '--setup' }
+          if (-not $lauf) { throw "Condex wurde nach der Installation nicht gestartet" }
+          Get-Process Condex | Stop-Process -Force
+          Start-Sleep -Seconds 3
           $p = Start-Process msiexec -ArgumentList "/x `"$msi`" /qn /norestart" -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "Deinstallation fehlgeschlagen: $($p.ExitCode)" }
           exit 0

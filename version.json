@@ -1,7 +1,7 @@
 {
- "version": "1.7.65",
- "file": "downloads/Condex-1.7.65.zip",
- "sha256": "feb54afe4a6a5e61b17925091dc0f35003f8335e4d0455cd6ba08524f953fc79",
- "size": 2503793,
- "notes": "Neu: Condex als MSI zum Installieren."
+ "version": "1.7.66",
+ "file": "downloads/Condex-1.7.66.zip",
+ "sha256": "99151bda941d7072977ffcb9eb9ba32e5f89c93d89cada415eecc748e01a4c3d",
+ "size": 2489186,
+ "notes": "Die MSI startet jetzt direkt den Setup-Assistenten."
 }
