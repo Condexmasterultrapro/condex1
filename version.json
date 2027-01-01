@@ -1,8 +1,8 @@
 {
- "version": "1.8.4",
- "label": "Alpha 1.4",
- "file": "downloads/Condex-Alpha-1.4.zip",
- "sha256": "dfb8213c308a3ca476fcf49871769ca322e4a6a8bdeaad9d2c508bf9788bc16e",
- "size": 2535013,
- "notes": "Neu: benannte Sortieraufträge; ganzes OneDrive sortieren."
+ "version": "1.8.5",
+ "label": "Alpha 1.5",
+ "file": "downloads/Condex-Alpha-1.5.zip",
+ "sha256": "b59270619cae6b92c371decd43a8d57a37f2199452c850ff987ee8053cd5c574",
+ "size": 2536268,
+ "notes": "Neu: Ordner beim Sortieren sperren."
 }
