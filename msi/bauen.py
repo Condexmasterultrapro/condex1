@@ -20,7 +20,7 @@ def pip(*pakete, pflicht=True):
         sys.exit("pip fehlgeschlagen: " + " ".join(pakete))
 
 
-pip("pyinstaller", "pypdf", "pillow", "psutil", "numpy", "onnxruntime-directml", "tokenizers", "pypdfium2",
+pip("pyinstaller", "pypdf", "pillow", "psutil", "numpy", "onnxruntime-directml", "tokenizers<1", "pypdfium2",
     "opencv-python-headless")
 for name in ("pillow-heif", "pillow-jxl-plugin", "rawpy"):
     pip(name, pflicht=False)

@@ -189,3 +189,28 @@ jobs:
           Start-Sleep -Seconds 5
           Warte "/x `"$msi`" /qn /norestart" "Deinstallation"
           exit 0
+
+  # Die KI in der fertigen Condex.exe: Modelle laden und Beispiele einsortieren.
+  ki:
+    needs: msi
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Veroeffentlichte MSI installieren
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo $env:GITHUB_REPOSITORY --pattern "*.msi" --output condex.msi
+          $p = Start-Process msiexec -ArgumentList "/i `"$PWD\condex.msi`" /qn /norestart" -PassThru
+          $null = $p.Handle
+          if (-not $p.WaitForExit(150000)) { throw "Installation haengt" }
+
+      - name: KI an Beispielen
+        timeout-minutes: 12
+        run: |
+          $aus = "$env:RUNNER_TEMP\ki.txt"
+          $p = Start-Process "$env:LOCALAPPDATA\Programs\Condex\Condex.exe" -ArgumentList "--ki-test `"$aus`"" -PassThru
+          $null = $p.Handle
+          if (-not $p.WaitForExit(600000)) { $p.Kill(); throw "KI-Test haengt" }
+          Get-Content $aus -Encoding utf8 | Select-Object -Last 9 | ForEach-Object { Write-Host "::notice::$_" }
+          if ($p.ExitCode -ne 0) { throw "KI-Test fehlgeschlagen" }
