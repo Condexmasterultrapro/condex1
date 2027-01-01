@@ -1,8 +1,8 @@
 {
-  "version": "1.8.4",
-  "label": "Alpha 1.4",
-  "file": "https://github.com/Condexmasterultrapro/condex1/releases/download/v1.8.4/Condex-1.8.4.msi",
-  "sha256": "628bf11ee87a9c85919081d543299a06b041f20a8982f49fb33163658461d0d1",
-  "size": 136744960,
-  "notes": "Neu: benannte Sortieraufträge; ganzes OneDrive sortieren."
+  "version": "1.8.5",
+  "label": "Alpha 1.5",
+  "file": "https://github.com/Condexmasterultrapro/condex1/releases/download/v1.8.5/Condex-1.8.5.msi",
+  "sha256": "e181e484d8d167e06a2efb0efef6eca1fb3c6bf4095922d87cbbcab881f72419",
+  "size": 136749056,
+  "notes": "Neu: Ordner beim Sortieren sperren."
 }
